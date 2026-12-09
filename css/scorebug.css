@@ -1,0 +1,54 @@
+@font-face {
+  font-family: "Bebas Neue";
+  src: url("../assets/fonts/BebasNeue-Regular.woff2") format("woff2");
+  font-display: block;
+}
+.scorebug {
+  position: absolute;
+  left: 50%;
+  top: 236px;
+  transform: translate(-50%, 0);
+  display: flex;
+  align-items: stretch;
+  height: 76px;
+  font-family: "Bebas Neue", Oswald, sans-serif;
+  letter-spacing: 0.02em;
+  color: #fff;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0a0a0b;
+  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.55), 0 0 0 2px rgba(255, 255, 255, 0.08), 0 0 calc(var(--flash, 0) * 60px) rgba(225, 29, 46, calc(var(--flash, 0) * 0.9));
+  z-index: 20;
+}
+.sb-team {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 22px;
+  font-size: 54px;
+  line-height: 1;
+}
+.sb-home { background: #e11d2e; }
+.sb-away { background: #f4f2ee; color: #0a0a0b; }
+.sb-home .sb-dot { background: #ffd21a; }
+.sb-away .sb-dot { background: #d0102a; }
+.sb-dot { width: 14px; height: 14px; border-radius: 50%; }
+.sb-score {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 22px;
+  font-size: 60px;
+  background: #161618;
+}
+.sb-score span { display: inline-block; min-width: 30px; text-align: center; }
+.sb-sep { color: #a1a1aa; min-width: 0 !important; }
+.sb-clock {
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  font-size: 44px;
+  color: #ffffff;
+  background: #2a2a2e;
+  font-variant-numeric: tabular-nums;
+}
