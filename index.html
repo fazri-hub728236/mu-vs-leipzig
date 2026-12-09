@@ -1,0 +1,145 @@
+<!doctype html>
+<!--
+  MU vs Leipzig — root composition (1080x1920, 30 fps, 152.0 s).
+  Scene times come from scenes.json (tools/build_captions_json.py).
+  The scene cards below are placeholders until the Three.js film (js/film.js) is wired in.
+-->
+<html lang="id" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>MU vs Leipzig</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #0a0a0b;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: radial-gradient(ellipse at 50% 40%, #3a0a12 0%, #0a0a0b 70%);
+      }
+      .scene {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .card {
+        width: 720px;
+        text-align: center;
+        font-family: "Inter", sans-serif;
+        color: #ffffff;
+      }
+      .num {
+        display: inline-block;
+        padding: 8px 22px;
+        border-radius: 12px;
+        background: #e11d2e;
+        font-weight: 800;
+        font-size: 40px;
+        letter-spacing: 0.04em;
+      }
+      .line {
+        margin-top: 36px;
+        font-weight: 800;
+        font-size: 64px;
+        line-height: 1.15;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="152.0" data-width="1080" data-height="1920">
+      <div id="s01" class="clip scene" data-start="0.0" data-duration="12.05" data-track-index="1" data-track-kind="graphics">
+        <div class="card"><div class="num">ADEGAN 1</div><div class="line">Hari ini kita akan menyaksikan...</div></div>
+      </div>
+      <div id="s02" class="clip scene" data-start="12.05" data-duration="12.13" data-track-index="1" data-track-kind="graphics">
+        <div class="card"><div class="num">ADEGAN 2</div><div class="line">Selamat datang di Teater Impian!</div></div>
+      </div>
+      <div id="s03" class="clip scene" data-start="24.18" data-duration="5.86" data-track-index="1" data-track-kind="graphics">
+        <div class="card"><div class="num">ADEGAN 3</div><div class="line">Di lorong, pemain MU gemetar.</div></div>
+      </div>
+      <div id="s04" class="clip scene" data-start="30.04" data-duration="8.4" data-track-index="1" data-track-kind="graphics">
+        <div class="card"><div class="num">ADEGAN 4</div><div class="line">Sebelas ayam kampung ikut nonton.</div></div>
+      </div>
+      <div id="s05" class="clip scene" data-start="38.44" data-duration="8.41" data-track-index="1" data-track-kind="graphics">
+        <div class="card"><div class="num">ADEGAN 5</div><div class="line">Kick-off!</div></div>
+      </div>
+      <div id="s06" class="clip scene" data-start="46.85" data-duration="9.17" data-track-index="1" data-track-kind="graphics">
+        <div class="card"><div class="num">ADEGAN 6</div><div class="line">Menit tiga puluh tiga...</div></div>
+      </div>
+      <div id="s07" class="clip scene" data-start="56.02" data-duration="6.94" data-track-index="1" data-track-kind="graphics">
+        <div class="card"><div class="num">ADEGAN 7</div><div class="line">Empat kali offside!</div></div>
+      </div>
+      <div id="s08" class="clip scene" data-start="62.96" data-duration="11.81" data-track-index="1" data-track-kind="graphics">
+        <div class="card"><div class="num">ADEGAN 8</div><div class="line">Turun minum.</div></div>
+      </div>
+      <div id="s09" class="clip scene" data-start="74.77" data-duration="9.89" data-track-index="1" data-track-kind="graphics">
+        <div class="card"><div class="num">ADEGAN 9</div><div class="line">Dua kartu kuning dalam empat menit!</div></div>
+      </div>
+      <div id="s10" class="clip scene" data-start="84.66" data-duration="10.95" data-track-index="1" data-track-kind="graphics">
+        <div class="card"><div class="num">ADEGAN 10</div><div class="line">Busnya diderek!</div></div>
+      </div>
+      <div id="s11" class="clip scene" data-start="95.61" data-duration="7.7" data-track-index="1" data-track-kind="graphics">
+        <div class="card"><div class="num">ADEGAN 11</div><div class="line">Pelatih panik!</div></div>
+      </div>
+      <div id="s12" class="clip scene" data-start="103.31" data-duration="8.49" data-track-index="1" data-track-kind="graphics">
+        <div class="card"><div class="num">ADEGAN 12</div><div class="line">Dua puluh empat tembakan!</div></div>
+      </div>
+      <div id="s13" class="clip scene" data-start="111.8" data-duration="9.59" data-track-index="1" data-track-kind="graphics">
+        <div class="card"><div class="num">ADEGAN 13</div><div class="line">Tendangan bebas terakhir Leipzig...</div></div>
+      </div>
+      <div id="s14" class="clip scene" data-start="121.39" data-duration="13.37" data-track-index="1" data-track-kind="graphics">
+        <div class="card"><div class="num">ADEGAN 14</div><div class="line">Peluit panjang!</div></div>
+      </div>
+      <div id="s15" class="clip scene" data-start="134.76" data-duration="17.24" data-track-index="1" data-track-kind="graphics">
+        <div class="card"><div class="num">ADEGAN 15</div><div class="line">Tapi wajar.</div></div>
+      </div>
+
+      <!-- narration (source file, read only) -->
+      <audio id="narasi" src="audio/narasi.wav" data-start="0" data-duration="152.0" data-track-index="2" data-volume="1"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s01 .card", { scale: 1 }, { scale: 1.04, duration: 11.55, ease: "none" }, 0.45);
+      tl.fromTo("#s02 .card", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 12.10);
+      tl.fromTo("#s02 .card", { scale: 1 }, { scale: 1.04, duration: 11.63, ease: "none" }, 12.50);
+      tl.fromTo("#s03 .card", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 24.23);
+      tl.fromTo("#s03 .card", { scale: 1 }, { scale: 1.04, duration: 5.36, ease: "none" }, 24.63);
+      tl.fromTo("#s04 .card", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 30.09);
+      tl.fromTo("#s04 .card", { scale: 1 }, { scale: 1.04, duration: 7.90, ease: "none" }, 30.49);
+      tl.fromTo("#s05 .card", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 38.49);
+      tl.fromTo("#s05 .card", { scale: 1 }, { scale: 1.04, duration: 7.91, ease: "none" }, 38.89);
+      tl.fromTo("#s06 .card", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 46.90);
+      tl.fromTo("#s06 .card", { scale: 1 }, { scale: 1.04, duration: 8.67, ease: "none" }, 47.30);
+      tl.fromTo("#s07 .card", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 56.07);
+      tl.fromTo("#s07 .card", { scale: 1 }, { scale: 1.04, duration: 6.44, ease: "none" }, 56.47);
+      tl.fromTo("#s08 .card", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 63.01);
+      tl.fromTo("#s08 .card", { scale: 1 }, { scale: 1.04, duration: 11.31, ease: "none" }, 63.41);
+      tl.fromTo("#s09 .card", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 74.82);
+      tl.fromTo("#s09 .card", { scale: 1 }, { scale: 1.04, duration: 9.39, ease: "none" }, 75.22);
+      tl.fromTo("#s10 .card", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 84.71);
+      tl.fromTo("#s10 .card", { scale: 1 }, { scale: 1.04, duration: 10.45, ease: "none" }, 85.11);
+      tl.fromTo("#s11 .card", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 95.66);
+      tl.fromTo("#s11 .card", { scale: 1 }, { scale: 1.04, duration: 7.20, ease: "none" }, 96.06);
+      tl.fromTo("#s12 .card", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 103.36);
+      tl.fromTo("#s12 .card", { scale: 1 }, { scale: 1.04, duration: 7.99, ease: "none" }, 103.76);
+      tl.fromTo("#s13 .card", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 111.85);
+      tl.fromTo("#s13 .card", { scale: 1 }, { scale: 1.04, duration: 9.09, ease: "none" }, 112.25);
+      tl.fromTo("#s14 .card", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 121.44);
+      tl.fromTo("#s14 .card", { scale: 1 }, { scale: 1.04, duration: 12.87, ease: "none" }, 121.84);
+      tl.fromTo("#s15 .card", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 134.81);
+      tl.fromTo("#s15 .card", { scale: 1 }, { scale: 1.04, duration: 16.74, ease: "none" }, 135.21);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,1869 @@
+{
+ "source": "audio/narasi.wav",
+ "model": "faster-whisper small (id)",
+ "spelling": "naskah.txt",
+ "audio_duration": 150.47,
+ "narration_end": 150.002,
+ "words": [
+  {
+   "text": "Hari",
+   "start": 0.012,
+   "end": 0.407,
+   "scene": 1
+  },
+  {
+   "text": "ini",
+   "start": 0.423,
+   "end": 0.671,
+   "scene": 1
+  },
+  {
+   "text": "kita",
+   "start": 0.671,
+   "end": 0.879,
+   "scene": 1
+  },
+  {
+   "text": "akan",
+   "start": 0.879,
+   "end": 1.062,
+   "scene": 1
+  },
+  {
+   "text": "menyaksikan...",
+   "start": 1.062,
+   "end": 1.654,
+   "scene": 1
+  },
+  {
+   "text": "bagaimana",
+   "start": 1.701,
+   "end": 3.399,
+   "scene": 1
+  },
+  {
+   "text": "tim",
+   "start": 3.463,
+   "end": 3.713,
+   "scene": 1
+  },
+  {
+   "text": "kaya",
+   "start": 3.713,
+   "end": 3.966,
+   "scene": 1
+  },
+  {
+   "text": "raya",
+   "start": 3.966,
+   "end": 4.289,
+   "scene": 1
+  },
+  {
+   "text": "dengan",
+   "start": 4.289,
+   "end": 4.543,
+   "scene": 1
+  },
+  {
+   "text": "pemain",
+   "start": 4.543,
+   "end": 4.854,
+   "scene": 1
+  },
+  {
+   "text": "mahal...",
+   "start": 4.854,
+   "end": 5.366,
+   "scene": 1
+  },
+  {
+   "text": "kalah",
+   "start": 5.418,
+   "end": 6.122,
+   "scene": 1
+  },
+  {
+   "text": "kelas",
+   "start": 6.156,
+   "end": 6.519,
+   "scene": 1
+  },
+  {
+   "text": "dari",
+   "start": 6.519,
+   "end": 6.791,
+   "scene": 1
+  },
+  {
+   "text": "sekelompok",
+   "start": 6.791,
+   "end": 7.182,
+   "scene": 1
+  },
+  {
+   "text": "sapi.",
+   "start": 7.188,
+   "end": 7.664,
+   "scene": 1
+  },
+  {
+   "text": "Ya.",
+   "start": 8.258,
+   "end": 8.325,
+   "scene": 1
+  },
+  {
+   "text": "MU.",
+   "start": 9.752,
+   "end": 9.832,
+   "scene": 1
+  },
+  {
+   "text": "Selamat",
+   "start": 12.05,
+   "end": 12.327,
+   "scene": 2
+  },
+  {
+   "text": "datang",
+   "start": 12.327,
+   "end": 12.662,
+   "scene": 2
+  },
+  {
+   "text": "di",
+   "start": 12.662,
+   "end": 12.777,
+   "scene": 2
+  },
+  {
+   "text": "Teater",
+   "start": 12.777,
+   "end": 13.091,
+   "scene": 2
+  },
+  {
+   "text": "Impian!",
+   "start": 13.091,
+   "end": 13.652,
+   "scene": 2
+  },
+  {
+   "text": "Tempat",
+   "start": 14.215,
+   "end": 14.614,
+   "scene": 2
+  },
+  {
+   "text": "di",
+   "start": 14.614,
+   "end": 14.707,
+   "scene": 2
+  },
+  {
+   "text": "mana",
+   "start": 14.707,
+   "end": 14.886,
+   "scene": 2
+  },
+  {
+   "text": "mimpi",
+   "start": 14.886,
+   "end": 15.215,
+   "scene": 2
+  },
+  {
+   "text": "fans",
+   "start": 15.215,
+   "end": 15.418,
+   "scene": 2
+  },
+  {
+   "text": "MU...",
+   "start": 15.475,
+   "end": 15.785,
+   "scene": 2
+  },
+  {
+   "text": "dikubur",
+   "start": 15.894,
+   "end": 16.866,
+   "scene": 2
+  },
+  {
+   "text": "setiap",
+   "start": 16.885,
+   "end": 17.198,
+   "scene": 2
+  },
+  {
+   "text": "minggu.",
+   "start": 17.198,
+   "end": 17.423,
+   "scene": 2
+  },
+  {
+   "text": "Leipzig",
+   "start": 18.219,
+   "end": 18.556,
+   "scene": 2
+  },
+  {
+   "text": "datang",
+   "start": 18.556,
+   "end": 18.898,
+   "scene": 2
+  },
+  {
+   "text": "naik",
+   "start": 18.898,
+   "end": 19.081,
+   "scene": 2
+  },
+  {
+   "text": "truk",
+   "start": 19.081,
+   "end": 19.295,
+   "scene": 2
+  },
+  {
+   "text": "sapi.",
+   "start": 19.298,
+   "end": 19.682,
+   "scene": 2
+  },
+  {
+   "text": "Dan",
+   "start": 19.682,
+   "end": 20.468,
+   "scene": 2
+  },
+  {
+   "text": "jujur...",
+   "start": 20.912,
+   "end": 21.216,
+   "scene": 2
+  },
+  {
+   "text": "truknya",
+   "start": 21.605,
+   "end": 21.956,
+   "scene": 2
+  },
+  {
+   "text": "lebih",
+   "start": 21.956,
+   "end": 22.126,
+   "scene": 2
+  },
+  {
+   "text": "layak",
+   "start": 22.126,
+   "end": 22.396,
+   "scene": 2
+  },
+  {
+   "text": "main",
+   "start": 22.396,
+   "end": 22.567,
+   "scene": 2
+  },
+  {
+   "text": "di",
+   "start": 22.567,
+   "end": 22.688,
+   "scene": 2
+  },
+  {
+   "text": "Liga",
+   "start": 22.688,
+   "end": 22.803,
+   "scene": 2
+  },
+  {
+   "text": "Champions!",
+   "start": 22.803,
+   "end": 23.123,
+   "scene": 2
+  },
+  {
+   "text": "Di",
+   "start": 24.178,
+   "end": 24.33,
+   "scene": 3
+  },
+  {
+   "text": "lorong,",
+   "start": 24.33,
+   "end": 24.782,
+   "scene": 3
+  },
+  {
+   "text": "pemain",
+   "start": 24.782,
+   "end": 25.278,
+   "scene": 3
+  },
+  {
+   "text": "MU",
+   "start": 25.32,
+   "end": 25.56,
+   "scene": 3
+  },
+  {
+   "text": "gemetar.",
+   "start": 25.623,
+   "end": 26.015,
+   "scene": 3
+  },
+  {
+   "text": "Kasihan...",
+   "start": 26.608,
+   "end": 27.032,
+   "scene": 3
+  },
+  {
+   "text": "mereka",
+   "start": 27.29,
+   "end": 27.867,
+   "scene": 3
+  },
+  {
+   "text": "belum",
+   "start": 27.867,
+   "end": 28.118,
+   "scene": 3
+  },
+  {
+   "text": "pernah",
+   "start": 28.118,
+   "end": 28.36,
+   "scene": 3
+  },
+  {
+   "text": "lihat",
+   "start": 28.36,
+   "end": 28.563,
+   "scene": 3
+  },
+  {
+   "text": "lawan",
+   "start": 28.563,
+   "end": 28.813,
+   "scene": 3
+  },
+  {
+   "text": "yang",
+   "start": 28.813,
+   "end": 28.925,
+   "scene": 3
+  },
+  {
+   "text": "serius.",
+   "start": 28.925,
+   "end": 29.217,
+   "scene": 3
+  },
+  {
+   "text": "Sebelas",
+   "start": 30.038,
+   "end": 30.708,
+   "scene": 4
+  },
+  {
+   "text": "ayam",
+   "start": 30.708,
+   "end": 30.944,
+   "scene": 4
+  },
+  {
+   "text": "kampung",
+   "start": 30.944,
+   "end": 31.417,
+   "scene": 4
+  },
+  {
+   "text": "ikut",
+   "start": 31.417,
+   "end": 31.638,
+   "scene": 4
+  },
+  {
+   "text": "nonton.",
+   "start": 31.638,
+   "end": 31.937,
+   "scene": 4
+  },
+  {
+   "text": "Mereka",
+   "start": 32.604,
+   "end": 32.778,
+   "scene": 4
+  },
+  {
+   "text": "datang",
+   "start": 32.778,
+   "end": 33.038,
+   "scene": 4
+  },
+  {
+   "text": "bukan",
+   "start": 33.038,
+   "end": 33.221,
+   "scene": 4
+  },
+  {
+   "text": "untuk",
+   "start": 33.221,
+   "end": 33.419,
+   "scene": 4
+  },
+  {
+   "text": "mendukung...",
+   "start": 33.419,
+   "end": 33.781,
+   "scene": 4
+  },
+  {
+   "text": "tapi",
+   "start": 34.084,
+   "end": 34.442,
+   "scene": 4
+  },
+  {
+   "text": "untuk",
+   "start": 34.442,
+   "end": 34.647,
+   "scene": 4
+  },
+  {
+   "text": "nostalgia.",
+   "start": 34.647,
+   "end": 35.228,
+   "scene": 4
+  },
+  {
+   "text": "Mereka",
+   "start": 35.858,
+   "end": 36.211,
+   "scene": 4
+  },
+  {
+   "text": "juga",
+   "start": 36.211,
+   "end": 36.404,
+   "scene": 4
+  },
+  {
+   "text": "pernah",
+   "start": 36.404,
+   "end": 36.758,
+   "scene": 4
+  },
+  {
+   "text": "membantai",
+   "start": 36.758,
+   "end": 37.219,
+   "scene": 4
+  },
+  {
+   "text": "tim",
+   "start": 37.219,
+   "end": 37.364,
+   "scene": 4
+  },
+  {
+   "text": "ini!",
+   "start": 37.364,
+   "end": 37.55,
+   "scene": 4
+  },
+  {
+   "text": "Kick-off!",
+   "start": 38.443,
+   "end": 38.987,
+   "scene": 5
+  },
+  {
+   "text": "Banteng",
+   "start": 39.52,
+   "end": 39.909,
+   "scene": 5
+  },
+  {
+   "text": "menyeruduk!",
+   "start": 39.909,
+   "end": 40.345,
+   "scene": 5
+  },
+  {
+   "text": "Pemain",
+   "start": 40.886,
+   "end": 41.098,
+   "scene": 5
+  },
+  {
+   "text": "MU",
+   "start": 41.105,
+   "end": 41.315,
+   "scene": 5
+  },
+  {
+   "text": "lari",
+   "start": 41.328,
+   "end": 41.558,
+   "scene": 5
+  },
+  {
+   "text": "ketakutan.",
+   "start": 41.558,
+   "end": 41.997,
+   "scene": 5
+  },
+  {
+   "text": "Lihat",
+   "start": 42.53,
+   "end": 42.837,
+   "scene": 5
+  },
+  {
+   "text": "itu...",
+   "start": 42.837,
+   "end": 42.997,
+   "scene": 5
+  },
+  {
+   "text": "larinya",
+   "start": 43.277,
+   "end": 43.548,
+   "scene": 5
+  },
+  {
+   "text": "kencang",
+   "start": 43.548,
+   "end": 43.985,
+   "scene": 5
+  },
+  {
+   "text": "sekali!",
+   "start": 43.985,
+   "end": 44.077,
+   "scene": 5
+  },
+  {
+   "text": "Sayang,",
+   "start": 44.55,
+   "end": 44.92,
+   "scene": 5
+  },
+  {
+   "text": "ke",
+   "start": 45.26,
+   "end": 45.36,
+   "scene": 5
+  },
+  {
+   "text": "arah",
+   "start": 45.36,
+   "end": 45.522,
+   "scene": 5
+  },
+  {
+   "text": "yang",
+   "start": 45.522,
+   "end": 45.7,
+   "scene": 5
+  },
+  {
+   "text": "salah.",
+   "start": 45.7,
+   "end": 45.938,
+   "scene": 5
+  },
+  {
+   "text": "Menit",
+   "start": 46.852,
+   "end": 47.342,
+   "scene": 6
+  },
+  {
+   "text": "tiga",
+   "start": 47.342,
+   "end": 47.489,
+   "scene": 6
+  },
+  {
+   "text": "puluh",
+   "start": 47.489,
+   "end": 47.651,
+   "scene": 6
+  },
+  {
+   "text": "tiga...",
+   "start": 47.651,
+   "end": 47.804,
+   "scene": 6
+  },
+  {
+   "text": "MU",
+   "start": 48.51,
+   "end": 48.75,
+   "scene": 6
+  },
+  {
+   "text": "mencetak",
+   "start": 48.785,
+   "end": 49.15,
+   "scene": 6
+  },
+  {
+   "text": "gol!",
+   "start": 49.15,
+   "end": 49.315,
+   "scene": 6
+  },
+  {
+   "text": "Ini",
+   "start": 49.977,
+   "end": 50.111,
+   "scene": 6
+  },
+  {
+   "text": "bukan",
+   "start": 50.111,
+   "end": 50.306,
+   "scene": 6
+  },
+  {
+   "text": "rencana.",
+   "start": 50.306,
+   "end": 50.711,
+   "scene": 6
+  },
+  {
+   "text": "Ini",
+   "start": 51.28,
+   "end": 51.52,
+   "scene": 6
+  },
+  {
+   "text": "kecelakaan.",
+   "start": 51.521,
+   "end": 52.339,
+   "scene": 6
+  },
+  {
+   "text": "Bahkan",
+   "start": 53.143,
+   "end": 53.491,
+   "scene": 6
+  },
+  {
+   "text": "pencetaknya",
+   "start": 53.491,
+   "end": 53.957,
+   "scene": 6
+  },
+  {
+   "text": "minta",
+   "start": 53.957,
+   "end": 54.162,
+   "scene": 6
+  },
+  {
+   "text": "maaf",
+   "start": 54.162,
+   "end": 54.6,
+   "scene": 6
+  },
+  {
+   "text": "ke",
+   "start": 54.607,
+   "end": 54.727,
+   "scene": 6
+  },
+  {
+   "text": "bolanya.",
+   "start": 54.727,
+   "end": 55.113,
+   "scene": 6
+  },
+  {
+   "text": "Empat",
+   "start": 56.024,
+   "end": 56.616,
+   "scene": 7
+  },
+  {
+   "text": "kali",
+   "start": 56.642,
+   "end": 56.977,
+   "scene": 7
+  },
+  {
+   "text": "offside!",
+   "start": 56.977,
+   "end": 57.503,
+   "scene": 7
+  },
+  {
+   "text": "Dari",
+   "start": 58.225,
+   "end": 58.392,
+   "scene": 7
+  },
+  {
+   "text": "tadi",
+   "start": 58.392,
+   "end": 58.562,
+   "scene": 7
+  },
+  {
+   "text": "cuma",
+   "start": 58.562,
+   "end": 58.771,
+   "scene": 7
+  },
+  {
+   "text": "itu",
+   "start": 58.771,
+   "end": 59.025,
+   "scene": 7
+  },
+  {
+   "text": "yang",
+   "start": 59.025,
+   "end": 59.181,
+   "scene": 7
+  },
+  {
+   "text": "konsisten",
+   "start": 59.181,
+   "end": 59.506,
+   "scene": 7
+  },
+  {
+   "text": "dari",
+   "start": 59.506,
+   "end": 59.75,
+   "scene": 7
+  },
+  {
+   "text": "MU...",
+   "start": 59.755,
+   "end": 59.945,
+   "scene": 7
+  },
+  {
+   "text": "konsisten",
+   "start": 60.44,
+   "end": 60.987,
+   "scene": 7
+  },
+  {
+   "text": "salah",
+   "start": 60.987,
+   "end": 61.434,
+   "scene": 7
+  },
+  {
+   "text": "posisi!",
+   "start": 61.447,
+   "end": 61.993,
+   "scene": 7
+  },
+  {
+   "text": "Turun",
+   "start": 62.958,
+   "end": 63.502,
+   "scene": 8
+  },
+  {
+   "text": "minum.",
+   "start": 63.504,
+   "end": 63.776,
+   "scene": 8
+  },
+  {
+   "text": "Pelatih",
+   "start": 64.403,
+   "end": 64.633,
+   "scene": 8
+  },
+  {
+   "text": "MU",
+   "start": 64.655,
+   "end": 64.885,
+   "scene": 8
+  },
+  {
+   "text": "berpikir",
+   "start": 64.912,
+   "end": 65.438,
+   "scene": 8
+  },
+  {
+   "text": "keras...",
+   "start": 65.438,
+   "end": 65.732,
+   "scene": 8
+  },
+  {
+   "text": "dan",
+   "start": 65.793,
+   "end": 66.327,
+   "scene": 8
+  },
+  {
+   "text": "menemukan",
+   "start": 66.379,
+   "end": 66.749,
+   "scene": 8
+  },
+  {
+   "text": "taktik",
+   "start": 66.749,
+   "end": 67.192,
+   "scene": 8
+  },
+  {
+   "text": "paling",
+   "start": 67.192,
+   "end": 67.467,
+   "scene": 8
+  },
+  {
+   "text": "canggih",
+   "start": 67.467,
+   "end": 67.964,
+   "scene": 8
+  },
+  {
+   "text": "di",
+   "start": 67.97,
+   "end": 68.146,
+   "scene": 8
+  },
+  {
+   "text": "klub",
+   "start": 68.146,
+   "end": 68.382,
+   "scene": 8
+  },
+  {
+   "text": "ini:",
+   "start": 68.382,
+   "end": 68.55,
+   "scene": 8
+  },
+  {
+   "text": "parkir",
+   "start": 69.287,
+   "end": 69.867,
+   "scene": 8
+  },
+  {
+   "text": "bus.",
+   "start": 70.188,
+   "end": 70.373,
+   "scene": 8
+  },
+  {
+   "text": "Karena",
+   "start": 71.18,
+   "end": 71.442,
+   "scene": 8
+  },
+  {
+   "text": "main",
+   "start": 71.442,
+   "end": 71.661,
+   "scene": 8
+  },
+  {
+   "text": "bola...",
+   "start": 71.661,
+   "end": 71.91,
+   "scene": 8
+  },
+  {
+   "text": "sudah",
+   "start": 72.358,
+   "end": 72.501,
+   "scene": 8
+  },
+  {
+   "text": "terlalu",
+   "start": 72.501,
+   "end": 72.822,
+   "scene": 8
+  },
+  {
+   "text": "sulit",
+   "start": 72.822,
+   "end": 73.076,
+   "scene": 8
+  },
+  {
+   "text": "buat",
+   "start": 73.076,
+   "end": 73.22,
+   "scene": 8
+  },
+  {
+   "text": "mereka.",
+   "start": 73.22,
+   "end": 73.462,
+   "scene": 8
+  },
+  {
+   "text": "Dua",
+   "start": 74.768,
+   "end": 74.967,
+   "scene": 9
+  },
+  {
+   "text": "kartu",
+   "start": 75.012,
+   "end": 75.337,
+   "scene": 9
+  },
+  {
+   "text": "kuning",
+   "start": 75.337,
+   "end": 75.639,
+   "scene": 9
+  },
+  {
+   "text": "dalam",
+   "start": 75.639,
+   "end": 75.881,
+   "scene": 9
+  },
+  {
+   "text": "empat",
+   "start": 75.881,
+   "end": 76.143,
+   "scene": 9
+  },
+  {
+   "text": "menit!",
+   "start": 76.143,
+   "end": 76.342,
+   "scene": 9
+  },
+  {
+   "text": "Satu",
+   "start": 76.91,
+   "end": 77.27,
+   "scene": 9
+  },
+  {
+   "text": "pemain",
+   "start": 77.27,
+   "end": 77.643,
+   "scene": 9
+  },
+  {
+   "text": "pura-pura",
+   "start": 77.643,
+   "end": 78.066,
+   "scene": 9
+  },
+  {
+   "text": "pingsan.",
+   "start": 78.066,
+   "end": 78.471,
+   "scene": 9
+  },
+  {
+   "text": "Akhirnya...",
+   "start": 79.312,
+   "end": 79.84,
+   "scene": 9
+  },
+  {
+   "text": "ada",
+   "start": 80.163,
+   "end": 80.41,
+   "scene": 9
+  },
+  {
+   "text": "pemain",
+   "start": 80.41,
+   "end": 80.698,
+   "scene": 9
+  },
+  {
+   "text": "MU",
+   "start": 80.715,
+   "end": 80.945,
+   "scene": 9
+  },
+  {
+   "text": "yang",
+   "start": 80.953,
+   "end": 81.087,
+   "scene": 9
+  },
+  {
+   "text": "berlatih",
+   "start": 81.087,
+   "end": 81.472,
+   "scene": 9
+  },
+  {
+   "text": "dengan",
+   "start": 81.472,
+   "end": 81.603,
+   "scene": 9
+  },
+  {
+   "text": "sungguh-sungguh.",
+   "start": 81.603,
+   "end": 82.133,
+   "scene": 9
+  },
+  {
+   "text": "Latihan",
+   "start": 82.846,
+   "end": 83.128,
+   "scene": 9
+  },
+  {
+   "text": "akting.",
+   "start": 83.128,
+   "end": 83.563,
+   "scene": 9
+  },
+  {
+   "text": "Busnya",
+   "start": 84.657,
+   "end": 85.303,
+   "scene": 10
+  },
+  {
+   "text": "diderek!",
+   "start": 85.305,
+   "end": 85.61,
+   "scene": 10
+  },
+  {
+   "text": "Ternyata",
+   "start": 86.266,
+   "end": 86.609,
+   "scene": 10
+  },
+  {
+   "text": "parkir",
+   "start": 86.609,
+   "end": 87.094,
+   "scene": 10
+  },
+  {
+   "text": "pun",
+   "start": 87.094,
+   "end": 87.29,
+   "scene": 10
+  },
+  {
+   "text": "MU",
+   "start": 87.6,
+   "end": 87.751,
+   "scene": 10
+  },
+  {
+   "text": "tidak",
+   "start": 87.751,
+   "end": 87.981,
+   "scene": 10
+  },
+  {
+   "text": "becus.",
+   "start": 87.981,
+   "end": 88.236,
+   "scene": 10
+  },
+  {
+   "text": "Menit",
+   "start": 89.016,
+   "end": 89.541,
+   "scene": 10
+  },
+  {
+   "text": "enam",
+   "start": 89.541,
+   "end": 89.714,
+   "scene": 10
+  },
+  {
+   "text": "puluh",
+   "start": 89.714,
+   "end": 89.906,
+   "scene": 10
+  },
+  {
+   "text": "tiga...",
+   "start": 89.906,
+   "end": 90.081,
+   "scene": 10
+  },
+  {
+   "text": "satu-satu.",
+   "start": 90.705,
+   "end": 91.553,
+   "scene": 10
+  },
+  {
+   "text": "Tidak",
+   "start": 92.2,
+   "end": 92.358,
+   "scene": 10
+  },
+  {
+   "text": "ada",
+   "start": 92.358,
+   "end": 92.477,
+   "scene": 10
+  },
+  {
+   "text": "yang",
+   "start": 92.477,
+   "end": 92.589,
+   "scene": 10
+  },
+  {
+   "text": "kaget.",
+   "start": 92.589,
+   "end": 92.839,
+   "scene": 10
+  },
+  {
+   "text": "Bahkan",
+   "start": 93.382,
+   "end": 93.56,
+   "scene": 10
+  },
+  {
+   "text": "fans",
+   "start": 93.56,
+   "end": 93.758,
+   "scene": 10
+  },
+  {
+   "text": "MU",
+   "start": 93.77,
+   "end": 93.99,
+   "scene": 10
+  },
+  {
+   "text": "sudah",
+   "start": 93.996,
+   "end": 94.178,
+   "scene": 10
+  },
+  {
+   "text": "pulang",
+   "start": 94.178,
+   "end": 94.345,
+   "scene": 10
+  },
+  {
+   "text": "duluan.",
+   "start": 94.345,
+   "end": 94.637,
+   "scene": 10
+  },
+  {
+   "text": "Pelatih",
+   "start": 95.612,
+   "end": 96.0,
+   "scene": 11
+  },
+  {
+   "text": "panik!",
+   "start": 96.0,
+   "end": 96.258,
+   "scene": 11
+  },
+  {
+   "text": "Tidak",
+   "start": 96.916,
+   "end": 97.156,
+   "scene": 11
+  },
+  {
+   "text": "ada",
+   "start": 97.156,
+   "end": 97.302,
+   "scene": 11
+  },
+  {
+   "text": "bus?",
+   "start": 97.302,
+   "end": 97.473,
+   "scene": 11
+  },
+  {
+   "text": "Pemain",
+   "start": 98.014,
+   "end": 98.243,
+   "scene": 11
+  },
+  {
+   "text": "MU",
+   "start": 98.265,
+   "end": 98.515,
+   "scene": 11
+  },
+  {
+   "text": "berbaris",
+   "start": 98.557,
+   "end": 99.155,
+   "scene": 11
+  },
+  {
+   "text": "jadi",
+   "start": 99.155,
+   "end": 99.381,
+   "scene": 11
+  },
+  {
+   "text": "bus.",
+   "start": 99.381,
+   "end": 99.57,
+   "scene": 11
+  },
+  {
+   "text": "Akhirnya",
+   "start": 100.307,
+   "end": 100.614,
+   "scene": 11
+  },
+  {
+   "text": "mereka",
+   "start": 100.614,
+   "end": 100.748,
+   "scene": 11
+  },
+  {
+   "text": "berguna...",
+   "start": 100.748,
+   "end": 101.11,
+   "scene": 11
+  },
+  {
+   "text": "sebagai",
+   "start": 101.11,
+   "end": 101.733,
+   "scene": 11
+  },
+  {
+   "text": "kendaraan.",
+   "start": 101.733,
+   "end": 102.326,
+   "scene": 11
+  },
+  {
+   "text": "Dua",
+   "start": 103.306,
+   "end": 103.477,
+   "scene": 12
+  },
+  {
+   "text": "puluh",
+   "start": 103.477,
+   "end": 103.738,
+   "scene": 12
+  },
+  {
+   "text": "empat",
+   "start": 103.738,
+   "end": 104.004,
+   "scene": 12
+  },
+  {
+   "text": "tembakan!",
+   "start": 104.004,
+   "end": 104.546,
+   "scene": 12
+  },
+  {
+   "text": "Bek",
+   "start": 105.32,
+   "end": 105.578,
+   "scene": 12
+  },
+  {
+   "text": "MU",
+   "start": 105.605,
+   "end": 105.815,
+   "scene": 12
+  },
+  {
+   "text": "memblok",
+   "start": 105.827,
+   "end": 106.222,
+   "scene": 12
+  },
+  {
+   "text": "pakai",
+   "start": 106.222,
+   "end": 106.547,
+   "scene": 12
+  },
+  {
+   "text": "muka,",
+   "start": 106.547,
+   "end": 106.895,
+   "scene": 12
+  },
+  {
+   "text": "perut,",
+   "start": 107.324,
+   "end": 107.596,
+   "scene": 12
+  },
+  {
+   "text": "sampai",
+   "start": 107.753,
+   "end": 107.952,
+   "scene": 12
+  },
+  {
+   "text": "pantat.",
+   "start": 107.952,
+   "end": 108.322,
+   "scene": 12
+  },
+  {
+   "text": "Karena",
+   "start": 109.0,
+   "end": 109.255,
+   "scene": 12
+  },
+  {
+   "text": "pakai",
+   "start": 109.255,
+   "end": 109.45,
+   "scene": 12
+  },
+  {
+   "text": "kaki...",
+   "start": 109.45,
+   "end": 109.743,
+   "scene": 12
+  },
+  {
+   "text": "mereka",
+   "start": 110.091,
+   "end": 110.224,
+   "scene": 12
+  },
+  {
+   "text": "memang",
+   "start": 110.224,
+   "end": 110.419,
+   "scene": 12
+  },
+  {
+   "text": "tidak",
+   "start": 110.419,
+   "end": 110.579,
+   "scene": 12
+  },
+  {
+   "text": "pernah",
+   "start": 110.579,
+   "end": 110.767,
+   "scene": 12
+  },
+  {
+   "text": "bisa.",
+   "start": 110.767,
+   "end": 110.993,
+   "scene": 12
+  },
+  {
+   "text": "Tendangan",
+   "start": 111.798,
+   "end": 112.482,
+   "scene": 13
+  },
+  {
+   "text": "bebas",
+   "start": 112.524,
+   "end": 112.756,
+   "scene": 13
+  },
+  {
+   "text": "terakhir",
+   "start": 112.756,
+   "end": 113.082,
+   "scene": 13
+  },
+  {
+   "text": "Leipzig...",
+   "start": 113.082,
+   "end": 113.386,
+   "scene": 13
+  },
+  {
+   "text": "kena",
+   "start": 113.956,
+   "end": 114.15,
+   "scene": 13
+  },
+  {
+   "text": "muka",
+   "start": 114.15,
+   "end": 114.379,
+   "scene": 13
+  },
+  {
+   "text": "kiper!",
+   "start": 114.379,
+   "end": 114.695,
+   "scene": 13
+  },
+  {
+   "text": "Dia",
+   "start": 115.573,
+   "end": 115.705,
+   "scene": 13
+  },
+  {
+   "text": "satu-satunya",
+   "start": 115.705,
+   "end": 116.103,
+   "scene": 13
+  },
+  {
+   "text": "pemain",
+   "start": 116.103,
+   "end": 116.376,
+   "scene": 13
+  },
+  {
+   "text": "MU",
+   "start": 116.376,
+   "end": 116.561,
+   "scene": 13
+  },
+  {
+   "text": "yang",
+   "start": 116.561,
+   "end": 116.726,
+   "scene": 13
+  },
+  {
+   "text": "kerja",
+   "start": 116.726,
+   "end": 117.019,
+   "scene": 13
+  },
+  {
+   "text": "malam",
+   "start": 117.019,
+   "end": 117.299,
+   "scene": 13
+  },
+  {
+   "text": "ini.",
+   "start": 117.299,
+   "end": 117.473,
+   "scene": 13
+  },
+  {
+   "text": "Sisanya?",
+   "start": 118.189,
+   "end": 118.547,
+   "scene": 13
+  },
+  {
+   "text": "Penonton",
+   "start": 118.555,
+   "end": 119.404,
+   "scene": 13
+  },
+  {
+   "text": "berseragam",
+   "start": 119.404,
+   "end": 119.87,
+   "scene": 13
+  },
+  {
+   "text": "merah.",
+   "start": 119.87,
+   "end": 120.194,
+   "scene": 13
+  },
+  {
+   "text": "Peluit",
+   "start": 121.388,
+   "end": 121.578,
+   "scene": 14
+  },
+  {
+   "text": "panjang!",
+   "start": 121.578,
+   "end": 121.936,
+   "scene": 14
+  },
+  {
+   "text": "Satu-satu!",
+   "start": 122.387,
+   "end": 123.343,
+   "scene": 14
+  },
+  {
+   "text": "Dan",
+   "start": 124.204,
+   "end": 124.323,
+   "scene": 14
+  },
+  {
+   "text": "MU...",
+   "start": 124.38,
+   "end": 124.62,
+   "scene": 14
+  },
+  {
+   "text": "berpesta.",
+   "start": 124.674,
+   "end": 125.506,
+   "scene": 14
+  },
+  {
+   "text": "Kasihan",
+   "start": 126.503,
+   "end": 126.855,
+   "scene": 14
+  },
+  {
+   "text": "sekali.",
+   "start": 126.855,
+   "end": 127.193,
+   "scene": 14
+  },
+  {
+   "text": "Seri",
+   "start": 127.772,
+   "end": 128.032,
+   "scene": 14
+  },
+  {
+   "text": "di",
+   "start": 128.032,
+   "end": 128.106,
+   "scene": 14
+  },
+  {
+   "text": "kandang",
+   "start": 128.106,
+   "end": 128.341,
+   "scene": 14
+  },
+  {
+   "text": "sendiri",
+   "start": 128.341,
+   "end": 128.603,
+   "scene": 14
+  },
+  {
+   "text": "dirayakan",
+   "start": 128.603,
+   "end": 129.034,
+   "scene": 14
+  },
+  {
+   "text": "seperti",
+   "start": 129.034,
+   "end": 129.221,
+   "scene": 14
+  },
+  {
+   "text": "juara.",
+   "start": 129.221,
+   "end": 129.726,
+   "scene": 14
+  },
+  {
+   "text": "Itu",
+   "start": 130.403,
+   "end": 130.647,
+   "scene": 14
+  },
+  {
+   "text": "namanya",
+   "start": 130.647,
+   "end": 130.879,
+   "scene": 14
+  },
+  {
+   "text": "bukan",
+   "start": 130.879,
+   "end": 131.03,
+   "scene": 14
+  },
+  {
+   "text": "semangat...",
+   "start": 131.03,
+   "end": 131.566,
+   "scene": 14
+  },
+  {
+   "text": "itu",
+   "start": 131.927,
+   "end": 132.096,
+   "scene": 14
+  },
+  {
+   "text": "namanya",
+   "start": 132.096,
+   "end": 132.388,
+   "scene": 14
+  },
+  {
+   "text": "standar",
+   "start": 132.388,
+   "end": 132.868,
+   "scene": 14
+  },
+  {
+   "text": "yang",
+   "start": 132.868,
+   "end": 132.981,
+   "scene": 14
+  },
+  {
+   "text": "sudah",
+   "start": 132.981,
+   "end": 133.153,
+   "scene": 14
+  },
+  {
+   "text": "jatuh",
+   "start": 133.153,
+   "end": 133.555,
+   "scene": 14
+  },
+  {
+   "text": "ke",
+   "start": 133.555,
+   "end": 133.688,
+   "scene": 14
+  },
+  {
+   "text": "got.",
+   "start": 133.688,
+   "end": 133.882,
+   "scene": 14
+  },
+  {
+   "text": "Tapi",
+   "start": 134.757,
+   "end": 134.893,
+   "scene": 15
+  },
+  {
+   "text": "wajar.",
+   "start": 134.894,
+   "end": 135.246,
+   "scene": 15
+  },
+  {
+   "text": "Baru",
+   "start": 135.758,
+   "end": 135.922,
+   "scene": 15
+  },
+  {
+   "text": "dibantai",
+   "start": 135.922,
+   "end": 136.339,
+   "scene": 15
+  },
+  {
+   "text": "empat-nol",
+   "start": 136.339,
+   "end": 136.775,
+   "scene": 15
+  },
+  {
+   "text": "oleh",
+   "start": 136.775,
+   "end": 136.96,
+   "scene": 15
+  },
+  {
+   "text": "Brentford",
+   "start": 136.96,
+   "end": 137.35,
+   "scene": 15
+  },
+  {
+   "text": "di",
+   "start": 137.385,
+   "end": 137.543,
+   "scene": 15
+  },
+  {
+   "text": "rumah",
+   "start": 137.543,
+   "end": 137.665,
+   "scene": 15
+  },
+  {
+   "text": "sendiri.",
+   "start": 137.665,
+   "end": 137.96,
+   "scene": 15
+  },
+  {
+   "text": "Kalah",
+   "start": 138.562,
+   "end": 138.624,
+   "scene": 15
+  },
+  {
+   "text": "empat-satu",
+   "start": 138.836,
+   "end": 139.255,
+   "scene": 15
+  },
+  {
+   "text": "dari",
+   "start": 139.255,
+   "end": 139.44,
+   "scene": 15
+  },
+  {
+   "text": "Como!",
+   "start": 139.68,
+   "end": 139.804,
+   "scene": 15
+  },
+  {
+   "text": "Jadi",
+   "start": 140.246,
+   "end": 140.478,
+   "scene": 15
+  },
+  {
+   "text": "buat",
+   "start": 140.478,
+   "end": 140.73,
+   "scene": 15
+  },
+  {
+   "text": "MU...",
+   "start": 140.75,
+   "end": 140.97,
+   "scene": 15
+  },
+  {
+   "text": "seri",
+   "start": 141.479,
+   "end": 141.77,
+   "scene": 15
+  },
+  {
+   "text": "itu",
+   "start": 141.77,
+   "end": 141.911,
+   "scene": 15
+  },
+  {
+   "text": "prestasi!",
+   "start": 141.911,
+   "end": 142.559,
+   "scene": 15
+  },
+  {
+   "text": "Di",
+   "start": 143.0,
+   "end": 143.2,
+   "scene": 15
+  },
+  {
+   "text": "tribun,",
+   "start": 143.223,
+   "end": 143.737,
+   "scene": 15
+  },
+  {
+   "text": "sebelas",
+   "start": 144.044,
+   "end": 144.656,
+   "scene": 15
+  },
+  {
+   "text": "ayam",
+   "start": 144.678,
+   "end": 145.102,
+   "scene": 15
+  },
+  {
+   "text": "kampung",
+   "start": 145.114,
+   "end": 145.606,
+   "scene": 15
+  },
+  {
+   "text": "geleng-geleng.",
+   "start": 145.615,
+   "end": 146.685,
+   "scene": 15
+  },
+  {
+   "text": "\"Kami",
+   "start": 147.134,
+   "end": 147.267,
+   "scene": 15
+  },
+  {
+   "text": "saja",
+   "start": 147.32,
+   "end": 147.499,
+   "scene": 15
+  },
+  {
+   "text": "bisa",
+   "start": 147.499,
+   "end": 147.65,
+   "scene": 15
+  },
+  {
+   "text": "menang...",
+   "start": 147.65,
+   "end": 148.102,
+   "scene": 15
+  },
+  {
+   "text": "dan",
+   "start": 148.826,
+   "end": 148.894,
+   "scene": 15
+  },
+  {
+   "text": "kami",
+   "start": 148.894,
+   "end": 149.1,
+   "scene": 15
+  },
+  {
+   "text": "cuma",
+   "start": 149.1,
+   "end": 149.315,
+   "scene": 15
+  },
+  {
+   "text": "ayam.\"",
+   "start": 149.345,
+   "end": 150.002,
+   "scene": 15
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+# dependencies
+node_modules/
+
+# renders and video files
+renders/
+*.mp4
+*.mov
+*.webm
+*.mkv
+
+# HyperFrames local artifacts (snapshots, caches, proxies)
+.hyperframes/
+.thumbnails/
+
+# temporary files
+*.tmp
+*.temp
+*.log
+*.bak
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+__pycache__/
+*.pyc
+tools/whisper_raw.json
+
+# secrets: never commit
+.env
+.env.*
+*.pem
+*.key
+.claude/settings.local.json
