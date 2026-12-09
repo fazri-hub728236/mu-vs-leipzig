@@ -407,6 +407,9 @@ function makeCrowd(root, path) {
      * s: { excite 0..1 (bouncing), leave: { t0, t1, frac } (fans get up and walk out) }
      */
     update(t, o = {}) {
+      // hidden: shots outside the bowl (the facade hides the stands) skip 23k instances entirely
+      for (const ch of chunks) ch.bodies.visible = ch.heads.visible = !o.hidden;
+      if (o.hidden) return;
       const ex = o.excite ?? 0.15;
       const lv = o.leave;
       for (const ch of chunks) {

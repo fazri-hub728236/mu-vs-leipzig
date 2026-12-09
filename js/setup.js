@@ -313,14 +313,62 @@ export function createStage(canvas, opts = {}) {
 }
 
 /** Compile every shader once, so the first sought frame is not a cold one. */
-export async function warmUp(stage, worlds = [stage.main]) {
+export async function warmUp(stage, worlds = [stage.main], { beforeFrame } = {}) {
   const { renderer, camera } = stage;
   for (const w of worlds) {
     stage.setWorld(w);
-    // one object at a time: compiling every program of a world in parallel crashes a small iGPU
-    if (renderer.compileAsync) for (const child of [...w.scene.children]) await renderer.compileAsync(child, camera, w.scene);
+    // one material at a time, synchronously, with a breath between: compiling a world's programs
+    // in a burst resets a small iGPU (context lost -> every frame blank)
+    const gl = renderer.getContext();
+    const seen = new Set();
+    const texSeen = new Set();
+    const queue = [];
+    w.scene.traverse((o) => {
+      const mats = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : [];
+      if (mats.some((m) => !seen.has(m))) {
+        mats.forEach((m) => seen.add(m));
+        queue.push(o);
+      }
+    });
+    for (const o of queue) {
+      const before = renderer.info.programs?.length ?? 0;
+      const kids = o.children.map((c) => [c, c.visible]);
+      kids.forEach(([c]) => (c.visible = false)); // compile this object's own material only
+      if (window.__warmLog) console.info(`warm ${queue.indexOf(o)}/${queue.length} ${o.type} ${o.material?.type} ${o.name}`);
+      renderer.compile(o, camera, w.scene);
+      kids.forEach(([c, v]) => (c.visible = v));
+      // upload this material's textures now, one by one, instead of all inside the first frame
+      let uploaded = false;
+      for (const m of o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : []) {
+        for (const v of Object.values(m)) {
+          if (v && v.isTexture && !v.isRenderTargetTexture && !texSeen.has(v)) {
+            texSeen.add(v);
+            renderer.initTexture(v);
+            uploaded = true;
+          }
+        }
+      }
+      if (uploaded || (renderer.info.programs?.length ?? 0) > before) {
+        gl.finish();
+        await new Promise((r) => setTimeout(r, 0));
+      }
+      if (gl.isContextLost()) throw new Error("WebGL context lost while compiling shaders");
+    }
+  }
+  // everything is compiled: the caller can hide what the first frame does not need
+  beforeFrame?.();
+  const gl = renderer.getContext();
+  for (const w of worlds) {
+    stage.setWorld(w);
+    // first frame in steps: shadows + plain scene, then the full post chain
+    for (const bg of [w.scene.background, w.scene.environment]) if (bg?.isTexture) renderer.initTexture(bg);
+    renderer.render(w.scene, camera);
+    gl.finish();
+    await new Promise((r) => setTimeout(r, 0));
     stage.render(0);
-    renderer.getContext().finish();
+    gl.finish();
+    await new Promise((r) => setTimeout(r, 0));
+    if (gl.isContextLost()) throw new Error("WebGL context lost on the first frame");
   }
   stage.setWorld(stage.main);
 }

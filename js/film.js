@@ -95,9 +95,13 @@ export async function startFilm({ canvas, hud }) {
   // compile both worlds with every scene's actors visible, so no shader compiles mid-render
   for (const s of scenes) if (s.inst?.group) s.inst.group.visible = true;
   console.info("film: built, compiling");
-  await warmUp(stage, [worlds.stadium, worlds.tunnel]);
+  await warmUp(stage, [worlds.stadium, worlds.tunnel], {
+    beforeFrame: () => {
+      for (const s of scenes) if (s.inst?.group) s.inst.group.visible = false;
+      stadium.crowd?.update(0, { hidden: true });
+    },
+  });
   console.info("film: warm");
-  for (const s of scenes) if (s.inst?.group) s.inst.group.visible = false;
   renderAt(0);
   const gl = stage.renderer.getContext();
   gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));

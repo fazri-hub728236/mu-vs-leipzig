@@ -61,7 +61,7 @@ export default {
           stage.setShot(cameraAt(shot, tl));
           stage.setShadowFocus(new THREE.Vector3(2, 0, -95.5), 7, keyOut);
         }
-        stadium.update(t, { crowd: { excite: 0.35 } });
+        stadium.update(t, { crowd: { excite: 0.35, hidden: !shot.aerial } });
 
         // the arrival: door swings up, he rises out of the seat, fixes his shades
         const door = ramp(tl, L(3.7), L(4.4), ease.out);

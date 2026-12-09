@@ -65,7 +65,7 @@ export default {
           stage.setShot(cameraAt(shot, tl));
         }
         stage.setShadowFocus(new THREE.Vector3(GX - 3, 0, GZ - 2), 9, keyOut);
-        stadium.update(t, { crowd: { excite: 0.3 } });
+        stadium.update(t, { crowd: { hidden: true } }); // outside: the facade hides the stands
 
         grave.root.visible = true;
         // horn: a short toot on "Leipzig datang", a long blast on "Dan jujur..."
