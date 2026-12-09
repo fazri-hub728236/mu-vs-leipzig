@@ -20,6 +20,9 @@ export const EXPR = {
   sedih: { browY: 0.2, browAng: 0.9, lid: 0.35, lower: 0.2, wide: 0.98, smile: -0.9, open: 0.05, mouthW: 0.85 },
   pingsan: { browY: 0.25, browAng: 0.6, lid: 1, lower: 0.5, smile: -0.2, open: 0.55, mouthW: 0.9, tongue: 1, teeth: 0.3 },
   pesta: { browY: 0.6, browAng: 0.2, lid: 0, lower: 0.3, wide: 1.12, smile: 1, open: 0.85, mouthW: 1.25, teeth: 1, tongue: 0.3 },
+  bangga: { browY: 0.55, browAng: 0.1, browTilt: 0.35, lid: 0.3, lower: 0.3, wide: 1.02, smile: 1, open: 0.55, mouthW: 1.3, teeth: 1, tongue: 0.25, shift: 0.2 },
+  nangis: { browY: 0.35, browAng: 1, lid: 0.55, lower: 0.35, smile: -1, open: 0.4, mouthW: 1.0, teeth: 0.2 },
+  gugup: { browY: 0.5, browAng: 0.95, lid: 0.0, lower: 0.05, wide: 1.18, pupil: 0.62, smile: -0.55, open: 0.0, mouthW: 0.7, shift: 0.15 },
   mendengus: { browY: -0.55, browAng: -1, lid: 0.38, lower: 0.3, wide: 0.95, pupil: 0.8, smile: -0.6, open: 0, mouthW: 1.1 },
 };
 
@@ -221,7 +224,10 @@ export function makeFace(head, cfg) {
       const bl = clamp(o.blink ?? 0);
       eyes.forEach((e, i) => {
         const wk = o.wink && o.wink.eye === i ? o.wink.k : 0;
-        e.set({ lid: Math.max(ex.lid, bl, wk), lower: ex.lower, look: o.look, pupil: ex.pupil, wide: ex.wide });
+        // cross > 0 pulls both eyes toward the nose (the proud-but-dim look)
+        const cr = (o.cross ?? 0) * (i === 0 ? 1 : -1);
+        const lk = { x: (o.look?.x ?? 0) + cr, y: o.look?.y ?? 0 };
+        e.set({ lid: Math.max(ex.lid, bl, wk), lower: ex.lower, look: lk, pupil: ex.pupil, wide: ex.wide });
       });
       brows.forEach((b) => {
         const s = b.userData.side;

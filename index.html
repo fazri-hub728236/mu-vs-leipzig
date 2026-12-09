@@ -10,6 +10,15 @@
     <meta name="viewport" content="width=1080, height=1920" />
     <title>MU vs Leipzig</title>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="css/scorebug.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./lib/three/build/three.module.js",
+          "three/addons/": "./lib/three/addons/"
+        }
+      }
+    </script>
     <style>
       html,
       body {
@@ -25,6 +34,18 @@
         height: 1920px;
         overflow: hidden;
         background: radial-gradient(ellipse at 50% 40%, #3a0a12 0%, #0a0a0b 70%);
+      }
+      #stage {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1920px;
+        display: block;
+      }
+      #hud {
+        position: absolute;
+        inset: 0;
+        z-index: 5;
       }
       .scene {
         position: absolute;
@@ -58,15 +79,14 @@
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="152.0" data-width="1080" data-height="1920">
-      <div id="s01" class="clip scene" data-start="0.0" data-duration="12.05" data-track-index="1" data-track-kind="graphics">
-        <div class="card"><div class="num">ADEGAN 1</div><div class="line">Hari ini kita akan menyaksikan...</div></div>
-      </div>
-      <div id="s02" class="clip scene" data-start="12.05" data-duration="12.13" data-track-index="1" data-track-kind="graphics">
-        <div class="card"><div class="num">ADEGAN 2</div><div class="line">Selamat datang di Teater Impian!</div></div>
-      </div>
-      <div id="s03" class="clip scene" data-start="24.18" data-duration="5.86" data-track-index="1" data-track-kind="graphics">
-        <div class="card"><div class="num">ADEGAN 3</div><div class="line">Di lorong, pemain MU gemetar.</div></div>
-      </div>
+      <!-- the 3D film: one canvas for the whole video, drawn from time by js/film.js -->
+      <canvas id="stage" width="1080" height="1920"></canvas>
+      <div id="hud" class="clip" data-start="0" data-duration="152.0" data-track-index="3"></div>
+
+      <!-- scenes 1–3 are built in 3D (js/scenes/s01–s03.js); these hosts only mark their times -->
+      <div id="s01" class="clip scene" data-start="0.0" data-duration="12.05" data-track-index="1" data-track-kind="graphics"></div>
+      <div id="s02" class="clip scene" data-start="12.05" data-duration="12.13" data-track-index="1" data-track-kind="graphics"></div>
+      <div id="s03" class="clip scene" data-start="24.18" data-duration="5.86" data-track-index="1" data-track-kind="graphics"></div>
       <div id="s04" class="clip scene" data-start="30.04" data-duration="8.4" data-track-index="1" data-track-kind="graphics">
         <div class="card"><div class="num">ADEGAN 4</div><div class="line">Sebelas ayam kampung ikut nonton.</div></div>
       </div>
@@ -109,11 +129,6 @@
     </div>
     <script>
       const tl = gsap.timeline({ paused: true });
-      tl.fromTo("#s01 .card", { scale: 1 }, { scale: 1.04, duration: 11.55, ease: "none" }, 0.45);
-      tl.fromTo("#s02 .card", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 12.10);
-      tl.fromTo("#s02 .card", { scale: 1 }, { scale: 1.04, duration: 11.63, ease: "none" }, 12.50);
-      tl.fromTo("#s03 .card", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 24.23);
-      tl.fromTo("#s03 .card", { scale: 1 }, { scale: 1.04, duration: 5.36, ease: "none" }, 24.63);
       tl.fromTo("#s04 .card", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 30.09);
       tl.fromTo("#s04 .card", { scale: 1 }, { scale: 1.04, duration: 7.90, ease: "none" }, 30.49);
       tl.fromTo("#s05 .card", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 38.49);
@@ -138,8 +153,20 @@
       tl.fromTo("#s14 .card", { scale: 1 }, { scale: 1.04, duration: 12.87, ease: "none" }, 121.84);
       tl.fromTo("#s15 .card", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 134.81);
       tl.fromTo("#s15 .card", { scale: 1 }, { scale: 1.04, duration: 16.74, ease: "none" }, 135.21);
+      tl.to({}, { duration: 152.0 }, 0);
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = tl;
+    </script>
+    <script type="module">
+      import { startFilm } from "./js/film.js";
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      let renderAt = () => {};
+      window.__hf.buildReady["film"] = startFilm({ canvas: document.getElementById("stage"), hud: document.getElementById("hud") }).then((f) => {
+        renderAt = f.renderAt;
+        window.__film = f;
+      });
+      window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
     </script>
   </body>
 </html>

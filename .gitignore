@@ -31,3 +31,6 @@ tools/whisper_raw.json
 *.pem
 *.key
 .claude/settings.local.json
+
+# local review frames
+snapshots/

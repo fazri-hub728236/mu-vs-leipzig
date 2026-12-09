@@ -6,7 +6,7 @@ import { MAT, mesh, geo, blob, canvasTex, puffTexture } from "./materials.js";
 import { makeBullHead } from "./bull.js";
 import { clamp, TAU, noise, rng, ease } from "../anim.js";
 
-function makeWheel(r = 0.48, w = 0.34, rimColor = 0xc8c8cc) {
+export function makeWheel(r = 0.48, w = 0.34, rimColor = 0xc8c8cc) {
   const g = new THREE.Group();
   const tire = mesh(new THREE.TorusGeometry(r - w * 0.35, w * 0.42, 18, 40), MAT.clay(0x1a1a1c, { rough: 0.85 }));
   tire.rotation.y = Math.PI / 2;
@@ -335,7 +335,7 @@ export function makeCattleTruck() {
     body.add(side);
   }
   // headlights: one droops, one dead
-  const hlL = headlight(0xfff0c8, 0.17, 3.5);
+  const hlL = headlight(0xfff0c8, 0.17, 1.6);
   hlL.position.set(-0.98, 1.45, 3.92);
   const hlR = headlight(0x2a2a24, 0.17, 0.05);
   hlR.position.set(0.98, 1.38, 3.9);
@@ -385,8 +385,8 @@ export function makeCattleTruck() {
 
   // bull heads: two over the top rail, one squeezed out through a gap at the side
   const heads = [
-    { pos: [-0.45, 2.15, 0.9], rot: [0.0, 0.35, 0.1], scale: 0.72, expr: "sombong", seed: 21 },
-    { pos: [0.55, 2.2, -0.5], rot: [0.0, -0.3, -0.12], scale: 0.7, expr: "mendengus", seed: 22 },
+    { pos: [-0.45, 2.15, 0.9], rot: [0.0, 0.95, 0.1], scale: 0.72, expr: "sombong", seed: 21 },
+    { pos: [0.55, 2.2, -0.5], rot: [0.0, 0.7, -0.12], scale: 0.7, expr: "mendengus", seed: 22 },
     { pos: [1.28, 1.05, 1.4], rot: [0.0, 1.45, 0.0], scale: 0.6, expr: "senang", seed: 23 },
   ].map((h) => {
     const b = makeBullHead({ seed: h.seed });
@@ -418,7 +418,52 @@ export function makeCattleTruck() {
   }
   // spare tyre strapped to the back
   const spare = makeWheel(0.45, 0.3, 0x8a7a5a);
-  spare.position.set(0, 1.5, -3.95);
+  spare.position.set(-0.55, 1.5, -3.95);
+  // a faded, peeling star sticker on the tailboard (the truck's only trophy)
+  const stickerTex = canvasTex(256, 256, (ctx, w, h, r) => {
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = "#2b3550";
+    ctx.beginPath();
+    ctx.arc(w / 2, h / 2, w * 0.46, 0, TAU);
+    ctx.fill();
+    ctx.fillStyle = "#cfd2c8";
+    ctx.beginPath();
+    for (let i = 0; i < 10; i++) {
+      const a = -Math.PI / 2 + (i * Math.PI) / 5;
+      const rr = i % 2 ? w * 0.15 : w * 0.36;
+      ctx.lineTo(w / 2 + Math.cos(a) * rr, h / 2 + Math.sin(a) * rr);
+    }
+    ctx.fill();
+    // sun-bleached and scratched
+    ctx.globalCompositeOperation = "destination-out";
+    for (let i = 0; i < 70; i++) {
+      ctx.globalAlpha = 0.25 + r() * 0.5;
+      ctx.fillRect(r() * w, r() * h, 2 + r() * 10, 1 + r() * 3);
+    }
+    ctx.globalAlpha = 1;
+    ctx.beginPath(); // peeled corner
+    ctx.moveTo(w * 0.72, h * 0.06); ctx.lineTo(w, 0); ctx.lineTo(w, h * 0.3); ctx.fill();
+    ctx.globalCompositeOperation = "source-over";
+  }, { seed: 61 });
+  const sticker = mesh(new THREE.PlaneGeometry(0.7, 0.7), new THREE.MeshStandardMaterial({ map: stickerTex, transparent: true, alphaTest: 0.05, roughness: 0.8, color: 0xd8d4c8 }), { cast: false });
+  sticker.position.set(0.55, 1.62, -3.85);
+  sticker.rotation.set(0, Math.PI, 0.08);
+  body.add(sticker);
+  // the curl of the peeled corner
+  const curl = mesh(geo.capsule(0.02, 0.12, 6), MAT.clay(0xcfd2c8));
+  curl.position.set(0.32, 1.88, -3.87);
+  curl.rotation.z = 0.8;
+  body.add(curl);
+
+  // horn blast: rings pushed out from the grille
+  const rings = [];
+  for (let i = 0; i < 3; i++) {
+    const rg = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.05, 8, 40), new THREE.MeshBasicMaterial({ color: 0xfff0c0, transparent: true, opacity: 0, depthWrite: false }));
+    rg.userData.fx = true;
+    rg.position.set(0, 1.35, 4.5);
+    body.add(rg);
+    rings.push(rg);
+  }
   spare.rotation.y = Math.PI / 2;
   body.add(spare);
 
@@ -427,11 +472,24 @@ export function makeCattleTruck() {
     body,
     wheels,
     heads,
+    sticker,
     update(t, s = {}) {
       spin(wheels, s.roll ?? 0);
+      // horn: s.horn = seconds since the horn started (null = silent), lasts 0.8 s
+      const hz = s.horn;
+      rings.forEach((rg, i) => {
+        const l = hz == null ? -1 : (hz - i * 0.12) / 0.6;
+        rg.visible = l > 0 && l < 1;
+        if (!rg.visible) return;
+        rg.position.z = 4.5 + 1.6 * l;
+        rg.scale.setScalar(0.6 + 1.6 * l);
+        rg.material.opacity = 0.75 * (1 - l);
+      });
+      const blast = hz == null ? 0 : Math.max(0, 1 - Math.abs(hz - 0.2) / 0.5);
+      hlL.children[1].material.emissiveIntensity = 1.6 + 2.2 * blast;
       // rattling old truck: the body jitters, the box wobbles, the loose plank swings
       const rat = s.rattle ?? 1;
-      body.position.y = rat * (0.02 * noise(t * 9, 1) + 0.012 * Math.sin(TAU * 7.5 * t));
+      body.position.y = rat * (0.02 * noise(t * 9, 1) + 0.012 * Math.sin(TAU * 7.5 * t)) + 0.03 * blast * Math.sin(TAU * 18 * t);
       body.rotation.z = rat * 0.012 * noise(t * 5, 2);
       box.rotation.z = rat * 0.015 * noise(t * 6, 3);
       loose.rotation.x = 0.12 + 0.1 * Math.sin(TAU * 1.3 * t);

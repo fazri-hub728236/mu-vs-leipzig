@@ -274,6 +274,70 @@ export const POSE = {
     };
   },
 
+  /** Posing "cool": chin up, leaning back. v 0 arms crossed, 1 fixing the shades, 2 hands on hips. */
+  cool(t, v = 0, seed = 0) {
+    const sway = Math.sin(TAU * 0.35 * t + seed);
+    const p = {
+      bob: -0.01,
+      lean: -0.1 + 0.015 * sway,
+      side: 0.05 * sway,
+      hipRoll: -0.04,
+      head: { x: -0.14, y: 0.12 * noise(t * 0.3, seed), z: 0.1 },
+      legL: { fwd: 0.12, out: 0.12, bend: 0.05 },
+      legR: { fwd: -0.08, out: 0.05, bend: 0.12 },
+    };
+    if (v === 0) {
+      p.armL = { raise: 0.3, fwd: 0.95, bend: 2.1, twist: -0.4 };
+      p.armR = { raise: 0.3, fwd: 1.1, bend: 2.0, twist: -0.4 };
+    } else if (v === 1) {
+      p.armR = { raise: 0.35, fwd: 1.55, bend: 2.55 };
+      p.armL = { raise: 0.12, fwd: -0.2, bend: 0.4 };
+    } else {
+      p.armL = { raise: 0.75, fwd: -0.35, bend: 1.7, twist: 0.3 };
+      p.armR = { raise: 0.75, fwd: -0.35, bend: 1.7, twist: 0.3 };
+    }
+    return p;
+  },
+
+  /** Kneeling on one knee, slumped, hands to the face, sobbing. */
+  kneel(t, sob = 1, seed = 0) {
+    const s = Math.sin(TAU * 2.6 * t + seed) * sob;
+    return {
+      bob: -0.42 + 0.012 * s,
+      lean: 0.42 + 0.03 * s,
+      head: { x: 0.4 + 0.06 * s, y: 0.05 * noise(t * 0.5, seed) },
+      armL: { raise: 0.25, fwd: 1.25, bend: 2.25 },
+      armR: { raise: 0.25, fwd: 1.25, bend: 2.25 },
+      legL: { fwd: 1.45, bend: 1.5 },
+      legR: { fwd: 0.05, bend: 1.55, foot: 0.6 },
+    };
+  },
+
+  /** Climbing out of a low car: crouched → standing. k 0..1. */
+  stepOut(k, t = 0) {
+    const u = ease.inOut(clamp(k));
+    return {
+      bob: -0.55 * (1 - u),
+      lean: 0.55 * (1 - u) - 0.06 * u,
+      head: { x: -0.1 * u, y: 0.2 * (1 - u) },
+      armL: { raise: 0.3, fwd: 0.5 * (1 - u), bend: 0.6 },
+      armR: { raise: 0.5 + 0.4 * (1 - u), fwd: 0.6, bend: 0.4 },
+      legL: { fwd: 0.9 * (1 - u), bend: 1.4 * (1 - u) },
+      legR: { fwd: 0.4 * (1 - u), bend: 1.2 * (1 - u) },
+    };
+  },
+
+  /** A big nervous gulp: the head dips and the shoulders rise. k 0..1. */
+  gulp(k, t = 0) {
+    const g = Math.sin(Math.PI * clamp(k));
+    const p = POSE.tremble(t, 0.6);
+    p.head = { ...p.head, x: p.head.x + 0.18 * g };
+    p.squash = -0.05 * g;
+    p.armL = { ...p.armL, raise: p.armL.raise + 0.15 * g };
+    p.armR = { ...p.armR, raise: p.armR.raise + 0.15 * g };
+    return p;
+  },
+
   /** Referee: card arm straight up. k 0..1. */
   cardUp(k) {
     const u = ease.out(clamp(k));

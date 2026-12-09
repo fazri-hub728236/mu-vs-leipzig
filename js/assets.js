@@ -2,8 +2,9 @@
 export { MAT, mesh, geo, blob, taperTube, canvasTex, puffTexture } from "./assets/materials.js";
 export { EXPR, resolveExpr, makeFace, makeEye, makeMouth } from "./assets/face.js";
 export { makeRig, applyPose, mixPose, POSE, vary } from "./assets/rig.js";
-export { makePlayer, makeReferee, makeLinesman, makeCoach, makeCard, KIT, SKINS } from "./assets/people.js";
+export { makePlayer, makeFan, makeReferee, makeLinesman, makeCoach, makeCard, KIT, SKINS } from "./assets/people.js";
 export { makeBull, makeBullHead, BULL_POSE, BULL, SNORT_PERIOD } from "./assets/bull.js";
 export { makeChicken } from "./assets/chicken.js";
-export { makeBus, makeTowTruck, makeCattleTruck } from "./assets/vehicles.js";
+export { makeBus, makeTowTruck, makeCattleTruck, makeWheel } from "./assets/vehicles.js";
+export { makeSportsCar, makeGrave, makeTunnelSet } from "./assets/props.js";
 export { makeStadium, makeGoal, bowlPath, PITCH } from "./assets/stadium.js";

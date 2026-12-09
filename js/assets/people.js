@@ -191,6 +191,48 @@ function makePerson(o = {}) {
     leg.foot.add(boot);
   }
 
+  // tears: two streams from the lower lids
+  const tears = new THREE.Group();
+  for (const s of [-1, 1]) for (let i = 0; i < 3; i++) {
+    const d = blob(drop, HR * 0.06, HR * 0.09, HR * 0.05, { cast: false });
+    d.userData = { s, i, base: d.scale.clone() };
+    tears.add(d);
+  }
+  tears.visible = false;
+  head.add(tears);
+
+  // the lump that travels down the throat on a gulp
+  const lump = blob(skin, 0.032, 0.03, 0.03, { cast: false });
+  lump.visible = false;
+  rig.torso.add(lump);
+
+  // sunglasses (optional): two rounded dark lenses, a bridge and arms to the ears
+  let glasses = null;
+  if (o.sunglasses) {
+    glasses = new THREE.Group();
+    const lensM = MAT.glossy(o.lens ?? 0x0b0d12, { rough: 0.05, coat: 1, coatRough: 0.02 });
+    const frameM = MAT.glossy(o.frame ?? 0xd4a63c, { rough: 0.25, metal: 0.6 });
+    for (const s of [-1, 1]) {
+      const lens = blob(lensM, HR * 0.31, HR * 0.24, HR * 0.07, { cast: false });
+      lens.position.set(s * HR * 0.38, 0, 0);
+      lens.rotation.y = s * 0.25;
+      const rim = mesh(new THREE.TorusGeometry(HR * 0.28, HR * 0.025, 8, 36), frameM, { cast: false });
+      rim.scale.set(1.08, 0.84, 1);
+      rim.position.set(s * HR * 0.38, 0, HR * 0.02);
+      rim.rotation.y = s * 0.25;
+      const arm = mesh(geo.capsule(HR * 0.022, HR * 0.8, 8), frameM, { cast: false });
+      arm.rotation.x = Math.PI / 2;
+      arm.position.set(s * HR * 0.78, HR * 0.03, -HR * 0.42);
+      glasses.add(lens, rim, arm);
+    }
+    const bridge = mesh(geo.capsule(HR * 0.025, HR * 0.14, 8), frameM, { cast: false });
+    bridge.rotation.z = Math.PI / 2;
+    bridge.position.set(0, HR * 0.06, HR * 0.03);
+    glasses.add(bridge);
+    glasses.position.set(0, HR * 1.04, HR * 1.06);
+    head.add(glasses);
+  }
+
   rig.root.scale.setScalar(o.scale ?? 1);
   const seed = o.seed ?? 1;
   const api = {
@@ -204,7 +246,23 @@ function makePerson(o = {}) {
       applyPose(rig, s.pose ?? POSE.stand(t, seed));
       const sac = saccade(t, seed, s.look ? 0.4 : 1);
       const look = s.look ? { x: s.look.x + sac.x, y: s.look.y + sac.y } : sac;
-      face.set(s.expr ?? "netral", { look, blink: s.blink === false ? 0 : blink(t, seed), wink: s.wink });
+      face.set(s.expr ?? "netral", { look, blink: s.blink === false ? 0 : blink(t, seed), wink: s.wink, cross: s.cross });
+      tears.visible = (s.tears ?? 0) > 0;
+      if (tears.visible) tears.children.forEach((d) => {
+        const { s: sd, i } = d.userData;
+        const l = (t * 0.6 + i / 3 + (sd > 0 ? 0.17 : 0)) % 1;
+        d.position.set(sd * HR * (0.4 + 0.05 * l), HR * (0.86 - 0.55 * l), HR * (0.93 - 0.15 * l));
+        d.scale.copy(d.userData.base).multiplyScalar(s.tears * (1 - l * 0.3));
+      });
+      lump.visible = s.gulp != null && s.gulp > 0 && s.gulp < 1;
+      if (lump.visible) lump.position.set(0, DIMS.TORSO + 0.1 - 0.12 * s.gulp, 0.07);
+      if (glasses) {
+        glasses.visible = s.glasses !== false && (s.glasses?.show ?? true);
+        // slide: 0 on the eyes, > 0 pushed down the nose, < 0 up on the forehead
+        const sl = s.glasses?.slide ?? 0;
+        glasses.position.set(0, HR * (1.04 - 0.28 * sl), HR * (1.06 + (sl < 0 ? -0.25 * sl : 0.08 * sl)));
+        glasses.rotation.x = sl < 0 ? 0.5 * sl : 0.15 * sl;
+      }
       sweat.visible = (s.sweat ?? 0) > 0;
       if (sweat.visible) sweat.children.forEach((d, i) => (d.position.y = HR * (1.62 - i * 0.16) - ((t * 0.35 + i * 0.37) % 1) * HR * 0.5 * s.sweat));
     },
@@ -215,6 +273,22 @@ function makePerson(o = {}) {
 /** MU player. opts: { seed, skin, hair, hairStyle, iris } */
 export function makePlayer(opts = {}) {
   return makePerson({ ...opts, kit: KIT.mu });
+}
+
+/** A home fan: red shirt, jeans, a red-and-white scarf. */
+export function makeFan(opts = {}) {
+  const p = makePerson({ hairStyle: "rapi", ...opts, kit: { shirt: 0xc8102e, trim: 0xf6f3ee, shorts: 0x2c3e5e, socks: 0x2c3e5e, boots: 0xe8e6e0 }, trousers: 0x2c3e5e });
+  const scarfM = MAT.cloth(0xc8102e);
+  const roll = mesh(geo.torus(0.1, 0.04), scarfM);
+  roll.rotation.x = Math.PI / 2;
+  roll.position.y = 0.55;
+  p.rig.torso.add(roll);
+  for (const [x, len, c] of [[-0.05, 0.32, 0xc8102e], [0.06, 0.26, 0xf4f2ee]]) {
+    const tail = mesh(geo.rbox(0.07, len, 0.025, 0.012), MAT.cloth(c));
+    tail.position.set(x, 0.52 - len / 2, 0.15);
+    p.rig.torso.add(tail);
+  }
+  return p;
 }
 
 /** Yellow (or red) card: a small glossy card, slightly self-lit so it reads under any light. */

@@ -1,0 +1,108 @@
+// film.js — builds the whole film once, then draws any frame from HyperFrames time alone.
+// Scene times come from scenes.json; each scene module (js/scenes/sNN.js) owns its actors and a
+// list of shots. Hard cuts between shots; inside a shot the camera dollies or orbits smoothly.
+
+import * as THREE from "three";
+import { createStage, warmUp } from "./setup.js";
+import * as A from "./assets.js";
+import { rng, ease, clamp, lerp, TAU, noise } from "./anim.js";
+import SCENES from "../scenes.json" with { type: "json" };
+import s01 from "./scenes/s01.js";
+import s02 from "./scenes/s02.js";
+import s03 from "./scenes/s03.js";
+
+const MODULES = { 1: s01, 2: s02, 3: s03 };
+
+const lerp3 = (a, b, k) => [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)];
+
+/**
+ * A shot: { t0, t1 } in scene-local seconds, camera keys a → b ({ pos, target, mm, aperture,
+ * maxblur, focus }), optional ease and a tiny handheld drift (shake, metres).
+ */
+export function cameraAt(shot, tl) {
+  const k = (shot.ease ?? ease.inOut)(clamp((tl - shot.t0) / (shot.t1 - shot.t0)));
+  const a = shot.a, b = shot.b ?? shot.a;
+  const pos = lerp3(a.pos, b.pos, k);
+  const target = lerp3(a.target, b.target, k);
+  if (shot.shake) {
+    pos[0] += noise(tl * 0.7, 11) * shot.shake;
+    pos[1] += noise(tl * 0.6, 12) * shot.shake * 0.6;
+    target[0] += noise(tl * 0.5, 13) * shot.shake * 0.5;
+  }
+  return {
+    pos,
+    target,
+    mm: lerp(a.mm ?? 35, b.mm ?? a.mm ?? 35, k),
+    aperture: a.aperture ?? 0.0012,
+    maxblur: a.maxblur ?? 0.008,
+    focus: a.focus,
+    roll: a.roll,
+  };
+}
+
+export async function startFilm({ canvas, hud }) {
+  const realRandom = Math.random;
+  Math.random = rng(42); // three's uuids only; keeps every page load identical
+  const Q = new URLSearchParams(location.search); // debug switches (probe only)
+  const stage = createStage(canvas, { exposure: 1.05, ao: !Q.has("noao") });
+  const worlds = {
+    stadium: stage.main,
+    tunnel: stage.makeWorld({ sky: false, background: 0x0b0c10, fog: 0.012, fogColor: 0x14161c, key: 1.5, fill: 0.5, rim: 0.6, hemi: 0.45, env: 0.35 }),
+  };
+  const stadium = A.makeStadium({ crowd: !Q.has("nocrowd") });
+  worlds.stadium.scene.add(stadium.root);
+
+  const ctx = { THREE, A, stage, worlds, stadium, hud, cameraAt };
+  const scenes = SCENES.scenes.map((s) => {
+    const mod = Q.has("only") && +Q.get("only") !== s.id ? null : MODULES[s.id];
+    const inst = mod ? mod.build(ctx, s) : null;
+    if (inst?.group) {
+      (inst.world ?? worlds.stadium).scene.add(inst.group);
+      inst.group.visible = false;
+    }
+    return { ...s, inst };
+  });
+
+  // scenes that are not built yet: a slow aerial orbit of the stadium under the placeholder card
+  const placeholder = {
+    world: worlds.stadium,
+    render(tl, t) {
+      const a = 0.6 + t * 0.01;
+      stage.setShot({ pos: [Math.cos(a) * 150, 85, Math.sin(a) * 150], target: [0, 4, 0], mm: 35, aperture: 0.0001 });
+      stage.setShadowFocus(new THREE.Vector3(), 60);
+      stadium.update(t, { crowd: { excite: 0.2 } });
+    },
+  };
+
+  let active = null;
+  function renderAt(t) {
+    const sc = scenes.find((s) => t < s.end) ?? scenes[scenes.length - 1];
+    const inst = sc.inst ?? placeholder;
+    if (active !== inst) {
+      if (active?.group) active.group.visible = false;
+      if (inst.group) inst.group.visible = true;
+      active = inst;
+    }
+    stage.setWorld(inst.world ?? worlds.stadium);
+    // per-scene atmosphere defaults; a scene may override inside render()
+    stage.world.scene.fog.density = inst.fog ?? (inst.world === worlds.tunnel ? 0.012 : 0.0042);
+    inst.render(t - sc.start, t);
+    stage.render(t);
+  }
+
+  Math.random = realRandom;
+  await document.fonts.ready;
+  // compile both worlds with every scene's actors visible, so no shader compiles mid-render
+  for (const s of scenes) if (s.inst?.group) s.inst.group.visible = true;
+  console.info("film: built, compiling");
+  await warmUp(stage, [worlds.stadium, worlds.tunnel]);
+  console.info("film: warm");
+  for (const s of scenes) if (s.inst?.group) s.inst.group.visible = false;
+  renderAt(0);
+  const gl = stage.renderer.getContext();
+  gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
+  return { stage, renderAt, scenes, stadium, worlds };
+}
+
+/** Pick the shot for scene-local time tl. */
+export const shotAt = (shots, tl) => shots.find((s) => tl < s.t1) ?? shots[shots.length - 1];

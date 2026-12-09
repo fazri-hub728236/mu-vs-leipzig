@@ -13,6 +13,7 @@ import { BokehPass } from "three/addons/postprocessing/BokehPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { ShaderPass } from "three/addons/postprocessing/ShaderPass.js";
+import { SMAAPass } from "three/addons/postprocessing/SMAAPass.js";
 import { rng } from "./anim.js";
 
 export { THREE };
@@ -136,61 +137,68 @@ export function createStage(canvas, opts = {}) {
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap; // r184: soft via shadow.radius
 
-  const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(NIGHT.fog, opts.fog ?? 0.0042);
-  scene.add(makeSky());
-
   // soft image-based fill so the rounded clay materials read, kept low for the night
   const pmrem = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  scene.environmentIntensity = 0.28;
+  const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   pmrem.dispose();
+  const sm = opts.shadowMap ?? 2048;
+
+  /**
+   * A world: its own scene, sky, fog and light rig (cool floodlight key with soft shadows, a fill,
+   * a blue moon rim, hemisphere ambience). Sets that never share a frame live in separate worlds,
+   * so hiding one never changes the light count of the other (no shader recompiles mid-film).
+   */
+  function makeWorld(o = {}) {
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(o.fogColor ?? NIGHT.fog, o.fog ?? opts.fog ?? 0.0042);
+    if (o.sky !== false) scene.add(makeSky());
+    else scene.background = new THREE.Color(o.background ?? 0x050608);
+    scene.environment = envTex;
+    scene.environmentIntensity = o.env ?? 0.28;
+    const hemi = new THREE.HemisphereLight(NIGHT.hemiSky, NIGHT.hemiGround, o.hemi ?? 0.55);
+    const key = new THREE.DirectionalLight(o.keyColor ?? NIGHT.flood, o.key ?? 2.6);
+    key.position.set(-30, 46, 34);
+    key.castShadow = true;
+    key.shadow.mapSize.set(sm, sm);
+    key.shadow.bias = -0.0004;
+    key.shadow.normalBias = 0.025;
+    key.shadow.radius = 4;
+    key.shadow.camera.near = 1;
+    key.shadow.camera.far = 160;
+    const fill = new THREE.DirectionalLight(NIGHT.flood, o.fill ?? 0.9);
+    fill.position.set(36, 30, -26);
+    const rim = new THREE.DirectionalLight(NIGHT.moon, o.rim ?? 1.1);
+    rim.position.set(10, 18, -40);
+    scene.add(hemi, key, key.target, fill, fill.target, rim, rim.target);
+    return { scene, hemi, key, fill, rim, keyDir: new THREE.Vector3(-30, 46, 34).normalize() };
+  }
+  const main = makeWorld();
+  let world = main;
+  const scene = main.scene;
+  const { hemi, key, fill, rim } = main;
 
   const camera = new THREE.PerspectiveCamera(lensFov(35), W / H, 0.1, 1500);
   camera.position.set(0, 1.6, 8);
 
-  // ---- lights: cool floodlight key with soft shadows, a fill from the far stand, a blue moon rim
-  const hemi = new THREE.HemisphereLight(NIGHT.hemiSky, NIGHT.hemiGround, 0.55);
-  scene.add(hemi);
-
-  const key = new THREE.DirectionalLight(NIGHT.flood, 2.6);
-  key.position.set(-30, 46, 34);
-  key.castShadow = true;
-  const sm = opts.shadowMap ?? 2048;
-  key.shadow.mapSize.set(sm, sm);
-  key.shadow.bias = -0.0004;
-  key.shadow.normalBias = 0.025;
-  key.shadow.radius = 4;
-  key.shadow.camera.near = 1;
-  key.shadow.camera.far = 160;
-  scene.add(key, key.target);
-
-  const fill = new THREE.DirectionalLight(NIGHT.flood, 0.9);
-  fill.position.set(36, 30, -26);
-  scene.add(fill, fill.target);
-
-  const rim = new THREE.DirectionalLight(NIGHT.moon, 1.1);
-  rim.position.set(10, 18, -40);
-  scene.add(rim, rim.target);
-
-  /** Fit the key's shadow box around a region of interest (centre, radius in m). */
-  function setShadowFocus(center = new THREE.Vector3(), radius = 12) {
-    const dir = key.position.clone().sub(key.target.position).normalize();
-    key.target.position.copy(center);
-    key.position.copy(center).addScaledVector(dir, 60);
-    const c = key.shadow.camera;
+  /** Fit the key's shadow box around a region of interest (centre, radius in m); dir optional. */
+  function setShadowFocus(center = new THREE.Vector3(), radius = 12, dir = null) {
+    const w = world;
+    if (dir) w.keyDir.copy(dir).normalize();
+    w.key.target.position.copy(center);
+    w.key.position.copy(center).addScaledVector(w.keyDir, 60);
+    const c = w.key.shadow.camera;
     c.left = -radius;
     c.right = radius;
     c.top = radius;
     c.bottom = -radius;
     c.updateProjectionMatrix();
-    fill.target.position.copy(center);
-    rim.target.position.copy(center);
+    w.fill.target.position.copy(center);
+    w.rim.target.position.copy(center);
   }
   setShadowFocus(new THREE.Vector3(0, 0, 0), 12);
 
   // ---- post: render → AO → DOF → bloom → output (tone map + sRGB) → grade
-  const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: opts.msaa ?? 2 }));
+  const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: opts.msaa ?? 0 }));
   composer.setPixelRatio(1);
   composer.setSize(W, H);
   const renderPass = new RenderPass(scene, camera);
@@ -199,7 +207,7 @@ export function createStage(canvas, opts = {}) {
   // GTAOPass seeds its noise with Math.random at build time: give it a fixed seed instead
   const realRandom = Math.random;
   Math.random = rng(1234);
-  const ao = new GTAOPass(scene, camera, W, H);
+  const ao = new GTAOPass(scene, camera, Math.round(W / 2), Math.round(H / 2));
   Math.random = realRandom;
   ao.updateGtaoMaterial({ radius: 0.55, distanceExponent: 1.6, thickness: 1.2, scale: 1.0, samples: 8 });
   ao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: 8 });
@@ -219,13 +227,17 @@ export function createStage(canvas, opts = {}) {
   composer.addPass(new OutputPass());
   const grade = new ShaderPass(GradeShader);
   composer.addPass(grade);
+  // edge anti-aliasing on the graded image: MSAA on two HDR targets does not fit a 512 MB iGPU
+  const smaa = new SMAAPass();
+  smaa.enabled = opts.smaa ?? true;
+  composer.addPass(smaa);
 
   // soft FX (steam, smoke, light halos) must not reach the AO normal buffer or the DOF depth:
   // they are see-through puffs, not surfaces
   const withoutFx = (fn) =>
     function (...args) {
       const hidden = [];
-      scene.traverse((o) => {
+      world.scene.traverse((o) => {
         if ((o.isSprite || o.userData.fx) && o.visible) {
           o.visible = false;
           hidden.push(o);
@@ -257,17 +269,42 @@ export function createStage(canvas, opts = {}) {
     dof.uniforms.maxblur.value = shot.maxblur ?? 0.008;
   }
 
+  // Submit each pass on its own: an integrated GPU resets the device when one batch of work runs
+  // past ~2 s (Windows TDR). Flushing between passes keeps every batch short.
+  const gl = renderer.getContext();
+  for (const p of composer.passes) {
+    const r = p.render;
+    p.render = function (...args) {
+      r.apply(this, args);
+      gl.flush();
+    };
+  }
+
   function render(t) {
     grade.uniforms.uFrame.value = Math.round(t * 30);
     composer.render();
   }
 
+  /** Switch the world that is drawn (stadium, tunnel, ...). */
+  function setWorld(w) {
+    world = w;
+    renderPass.scene = w.scene;
+    ao.scene = w.scene;
+    dof.scene = w.scene;
+  }
+
   return {
     renderer,
     scene,
+    main,
+    makeWorld,
+    setWorld,
+    get world() {
+      return world;
+    },
     camera,
     composer,
-    passes: { renderPass, ao, dof, bloom, grade },
+    passes: { renderPass, ao, dof, bloom, grade, smaa },
     lights: { hemi, key, fill, rim },
     setShot,
     setShadowFocus,
@@ -276,8 +313,14 @@ export function createStage(canvas, opts = {}) {
 }
 
 /** Compile every shader once, so the first sought frame is not a cold one. */
-export async function warmUp(stage) {
-  const { renderer, scene, camera } = stage;
-  if (renderer.compileAsync) await renderer.compileAsync(scene, camera);
-  stage.render(0);
+export async function warmUp(stage, worlds = [stage.main]) {
+  const { renderer, camera } = stage;
+  for (const w of worlds) {
+    stage.setWorld(w);
+    // one object at a time: compiling every program of a world in parallel crashes a small iGPU
+    if (renderer.compileAsync) for (const child of [...w.scene.children]) await renderer.compileAsync(child, camera, w.scene);
+    stage.render(0);
+    renderer.getContext().finish();
+  }
+  stage.setWorld(stage.main);
 }
