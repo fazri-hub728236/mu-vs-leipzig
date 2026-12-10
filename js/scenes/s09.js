@@ -80,7 +80,9 @@ export default {
       // 9B the dive, low, bulls behind
       { t0: L(77.1), t1: L(79.0), a: { pos: [DP.x - 4.4, 1.25, DP.z - 1.0], target: [DP.x + 0.4, 1.0, DP.z], mm: 40, aperture: 0.0007 }, b: { pos: [DP.x - 4.2, 1.05, DP.z - 0.9], target: [DP.x + 0.5, 0.6, DP.z + 0.2], mm: 40, aperture: 0.0007 } },
       // 9B' same take, the camera drifts round to his side for the roll and the one-eyed peek
-      { t0: L(79.0), t1: L(82.85), a: { pos: [DP.x - 1.6, 1.15, DP.z - 3.4], target: [DP.x + 0.9, 0.35, DP.z + 0.5], mm: 40, aperture: 0.0008 }, b: { pos: [DP.x - 0.9, 0.9, DP.z - 2.7], target: [DP.x + 1.1, 0.3, DP.z + 0.6], mm: 40, aperture: 0.0008 } },
+      { t0: L(79.0), t1: L(81.6), a: { pos: [DP.x - 1.6, 1.15, DP.z - 3.4], target: [DP.x + 0.9, 0.35, DP.z + 0.5], mm: 40, aperture: 0.0008 }, b: { pos: [DP.x - 0.9, 0.9, DP.z - 2.7], target: [DP.x + 1.1, 0.3, DP.z + 0.6], mm: 40, aperture: 0.0008 } },
+      // 9B'' cut to the bulls: a big slow eye roll
+      { t0: L(81.6), t1: L(82.85), a: { pos: [DP.x + 0.2, 1.75, DP.z - 0.9], target: [DP.x + 2.6, 1.7, DP.z - 1.5], mm: 40, aperture: 0.0014 }, b: { pos: [DP.x + 0.45, 1.75, DP.z - 0.95], target: [DP.x + 2.6, 1.72, DP.z - 1.5], mm: 40, aperture: 0.0014 } },
       // 9C the judges
       { t0: L(82.85), t1: sc.end - sc.start, a: { pos: [JP.x + 0.1, JP.y + 1.75, JP.z - 4.7], target: [JP.x, JP.y + 1.2, JP.z], mm: 35, aperture: 0.0006 }, b: { pos: [JP.x + 0.1, JP.y + 1.72, JP.z - 4.4], target: [JP.x, JP.y + 1.22, JP.z], mm: 35, aperture: 0.0006 } },
     ];
@@ -91,10 +93,10 @@ export default {
       render(tl, t) {
         const shot = shotAt(shots, tl);
         stage.setShot(cameraAt(shot, tl));
-        if (shot === shots[3]) stage.setShadowFocus(JP.clone(), 4, new THREE.Vector3(0.3, 0.8, -0.5));
+        if (shot === shots[4]) stage.setShadowFocus(JP.clone(), 4, new THREE.Vector3(0.3, 0.8, -0.5));
         else stage.setShadowFocus(new THREE.Vector3(6, 0, 7.5), 7);
         stadium.update(t, { crowd: { excite: 0.4 } });
-        ctx.ui.bug = { show: shot === shots[3] ? 0 : 1, score: [1, 0], clock: 58 * 60 + 40 + tl * 25 };
+        ctx.ui.bug = { show: shot === shots[4] ? 0 : 1, score: [1, 0], clock: 58 * 60 + 40 + tl * 25 };
 
         // referee: card up, down, up again
         const up = Math.max(ramp(tl, CARD1[0], CARD1[0] + 0.3) * (1 - ramp(tl, CARD1[1], CARD1[1] + 0.2)), ramp(tl, CARD2[0], CARD2[0] + 0.3) * (1 - ramp(tl, CARD2[1], CARD2[1] + 0.25)));
@@ -136,7 +138,7 @@ export default {
         }
 
         // bulls: unimpressed, a big slow eye roll while he lies there
-        const er = ramp(tl, L(79.6), L(80.8));
+        const er = ramp(tl, L(81.75), L(82.65));
         bulls.forEach((b, i) => {
           const a = Math.PI * (1.15 + 0.7 * er) + i * 0.2;
           b.update(t + i, {
