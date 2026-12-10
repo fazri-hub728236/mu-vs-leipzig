@@ -116,8 +116,10 @@ export default {
           if (i === 0) {
             pose = after > 0 ? POSE.blockFace(Math.min(1, after / 0.2), t) : POSE.stand(t, 1210);
             // rubber cheek dent: squashed front to back, bulging sideways, springs back with a wobble
-            const d = after > 0 ? Math.exp(-after * 5) * Math.cos(after * 22) * 0.9 + (after < 0.08 ? 0.1 : 0) : 0;
-            p.rig.head.scale.set(1 + 0.22 * d, 1 - 0.06 * d, 1 - 0.34 * d);
+            // the ball sinks in and HOLDS (face pancaked flat), then the head springs back like jelly
+            const HOLD = 0.14;
+            const d = after <= 0 ? 0 : after < HOLD ? ease.out(clamp(after / 0.04)) : Math.exp(-(after - HOLD) * 3.2) * Math.cos((after - HOLD) * 19);
+            p.rig.head.scale.set(1 + 0.5 * d, 1 - 0.16 * d, 1 - 0.62 * d);
             expr = after > 0 ? "pingsan" : "takut";
           } else if (i === 1) {
             pose = after > 0 ? POSE.blockBelly(Math.min(1, after / 0.15) * Math.max(0.4, 1 - after * 0.6)) : POSE.stand(t, 1211);
@@ -166,7 +168,8 @@ export default {
             const back = (h - s) * v;
             blockBall.root.position.set(contact.x + back, contact.y + back * 0.02, contact.z);
           } else {
-            const a = s - h;
+            const a = wi === 0 ? Math.max(0, s - h - 0.14) : s - h; // the face holds the ball a beat
+            if (wi === 0 && a === 0) contact.x -= 0.12 * ease.out(clamp((s - h) / 0.04)); // pressed into the cheek
             const out = [new THREE.Vector3(4, 5, 2.5), new THREE.Vector3(9, 2.2, -1), new THREE.Vector3(5, 2.6, 1.5)][wi];
             blockBall.root.position.set(contact.x + out.x * a, contact.y + out.y * a - 4.9 * a * a, contact.z + out.z * a);
           }
