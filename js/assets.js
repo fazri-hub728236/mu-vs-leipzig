@@ -7,4 +7,5 @@ export { makeBull, makeBullHead, BULL_POSE, BULL, SNORT_PERIOD } from "./assets/
 export { makeChicken } from "./assets/chicken.js";
 export { makeBus, makeTowTruck, makeCattleTruck, makeWheel } from "./assets/vehicles.js";
 export { makeSportsCar, makeGrave, makeTunnelSet } from "./assets/props.js";
+export { makeBall, makeFramedPhoto, makeMiniScarf, makeSpeedLines, makeDust, makeBlastRings } from "./assets/match.js";
 export { makeStadium, makeGoal, bowlPath, PITCH } from "./assets/stadium.js";

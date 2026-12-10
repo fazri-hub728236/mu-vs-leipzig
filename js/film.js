@@ -10,8 +10,12 @@ import SCENES from "../scenes.json" with { type: "json" };
 import s01 from "./scenes/s01.js";
 import s02 from "./scenes/s02.js";
 import s03 from "./scenes/s03.js";
+import s04 from "./scenes/s04.js";
+import s05 from "./scenes/s05.js";
+import s06 from "./scenes/s06.js";
+import { createScorebug } from "./scorebug.js";
 
-const MODULES = { 1: s01, 2: s02, 3: s03 };
+const MODULES = { 1: s01, 2: s02, 3: s03, 4: s04, 5: s05, 6: s06 };
 
 const lerp3 = (a, b, k) => [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)];
 
@@ -44,6 +48,8 @@ export async function startFilm({ canvas, hud }) {
   const realRandom = Math.random;
   Math.random = rng(42); // three's uuids only; keeps every page load identical
   const Q = new URLSearchParams(location.search); // debug switches (probe only)
+  // canvas textures (the chickens' photo) draw text at build time: load the brand font first
+  await document.fonts.load("96px 'Bebas Neue'");
   const stage = createStage(canvas, { exposure: 1.05, ao: !Q.has("noao") });
   const worlds = {
     stadium: stage.main,
@@ -52,7 +58,12 @@ export async function startFilm({ canvas, hud }) {
   const stadium = A.makeStadium({ crowd: !Q.has("nocrowd") });
   worlds.stadium.scene.add(stadium.root);
 
-  const ctx = { THREE, A, stage, worlds, stadium, hud, cameraAt };
+  // TV graphics over the film: the score bug and a big clock card ("33'"); scenes fill ctx.ui
+  const bug = createScorebug(hud);
+  const big = document.createElement("div");
+  big.className = "bigclock";
+  hud.appendChild(big);
+  const ctx = { THREE, A, stage, worlds, stadium, hud, cameraAt, ui: {} };
   const scenes = SCENES.scenes.map((s) => {
     const mod = Q.has("only") && +Q.get("only") !== s.id ? null : MODULES[s.id];
     const inst = mod ? mod.build(ctx, s) : null;
@@ -86,8 +97,17 @@ export async function startFilm({ canvas, hud }) {
     stage.setWorld(inst.world ?? worlds.stadium);
     // per-scene atmosphere defaults; a scene may override inside render()
     stage.world.scene.fog.density = inst.fog ?? (inst.world === worlds.tunnel ? 0.012 : 0.0042);
+    ctx.ui = { bug: { show: 0 }, big: null };
     inst.render(t - sc.start, t);
     stage.render(t);
+    bug.update(t, ctx.ui.bug);
+    // big card: { text, k 0..1 } — slides up 30 px and fades in, scales a touch on the way out
+    const b = ctx.ui.big;
+    big.style.opacity = b ? String(clamp(b.k)) : "0";
+    if (b) {
+      if (big.textContent !== b.text) big.textContent = b.text;
+      big.style.transform = `translate(-50%, ${((1 - clamp(b.k)) * 30).toFixed(1)}px)`;
+    }
   }
 
   Math.random = realRandom;

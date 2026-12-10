@@ -104,6 +104,9 @@ export function makeChicken(opts = {}) {
     root,
     face,
     head,
+    neck,
+    bodyG,
+    wings,
     seed,
     update(t, s = {}) {
       const sh = clamp(s.shake ?? 0);
@@ -114,6 +117,13 @@ export function makeChicken(opts = {}) {
       // disapproving head shake: side to side, slower and wider than a jitter
       neck.rotation.set(0.05 * noise(t * 0.6, seed + 1) + 0.1 * sh, sh * 0.55 * Math.sin(TAU * 2.4 * t + seed) + 0.25 * noise(t * 0.4, seed + 2) * (1 - sh), 0.05 * noise(t * 0.9, seed + 3));
       head.rotation.z = sh * 0.12 * Math.sin(TAU * 2.4 * t + seed + 0.6);
+      // nod: proud slow nods; cluck: a giggling "kotek" — quick beak snaps with a head bob
+      const ck = s.cluck ?? 0;
+      const snap = Math.abs(Math.sin(TAU * 4.2 * t + seed));
+      neck.rotation.x += (s.nod ?? 0) * 0.32 * Math.max(0, Math.sin(TAU * 1.1 * t + seed * 0.7)) + ck * 0.1 * snap;
+      head.rotation.x = s.tilt ?? 0;
+      beakLow.rotation.x = 0.25 + ck * 0.55 * snap;
+      bodyG.position.y += ck * 0.025 * snap;
       wings.forEach((w, i) => (w.rotation.z = (i ? -1 : 1) * (0.05 + (s.flap ?? 0) * 0.9 * Math.abs(Math.sin(TAU * 4 * t + i)))));
       const sac = saccade(t, seed, 1);
       const look = s.look ? { x: s.look.x + sac.x * 0.4, y: s.look.y + sac.y * 0.4 } : sac;

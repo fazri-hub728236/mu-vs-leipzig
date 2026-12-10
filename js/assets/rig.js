@@ -313,6 +313,51 @@ export const POSE = {
     };
   },
 
+  /**
+   * Tripping over his own foot while running: stumble, dive, face-plant with the backside up.
+   * k 0..1 through the fall.
+   */
+  trip(k, t = 0) {
+    const stumble = clamp(k / 0.3), dive = ease.in(clamp((k - 0.25) / 0.45)), land = clamp((k - 0.7) / 0.3);
+    return {
+      bob: -0.48 * dive + 0.06 * stumble * (1 - dive),
+      hipPitch: 1.45 * dive,
+      lean: 0.25 + 0.35 * stumble * (1 - dive),
+      head: { x: -0.6 * dive, y: 0.15 * land, z: 0.1 * land },
+      armL: { raise: 0.4 + 1.9 * stumble, fwd: 1.2 * stumble, bend: 0.3 },
+      armR: { raise: 0.4 + 2.1 * stumble, fwd: 1.0 * stumble, bend: 0.3 },
+      legL: { fwd: 0.5 * (1 - stumble) - 0.4 * dive, bend: 1.2 * dive + 0.3 * (1 - dive) },
+      legR: { fwd: 0.9 * stumble * (1 - dive) - 0.4 * dive, bend: 1.3 * dive, foot: 0.4 * stumble },
+    };
+  },
+
+  /** Kneeling on both knees, hands pressed together, bowing again and again to say sorry. */
+  apologize(t, seed = 0) {
+    const ph = (t * 0.85 + seed * 0.13) % 1;
+    const bow = Math.sin(Math.PI * clamp(ph / 0.7)) ** 2;
+    return {
+      bob: -0.44,
+      hipPitch: 0.25 + 0.75 * bow,
+      lean: 0.1 + 0.2 * bow,
+      head: { x: 0.25 + 0.3 * bow, y: 0.04 * noise(t * 0.5, seed) },
+      armL: { raise: 0.32, fwd: 1.05 + 0.25 * bow, bend: 1.75, twist: -0.3 },
+      armR: { raise: 0.32, fwd: 1.05 + 0.25 * bow, bend: 1.75, twist: -0.3 },
+      legL: { fwd: 0.05, bend: 1.6, foot: 0.6 },
+      legR: { fwd: 0.05, bend: 1.6, foot: 0.6 },
+    };
+  },
+
+  /** Blowing a whistle: right hand at the mouth, left arm pointing ahead. k 0..1 into the blow. */
+  whistle(t, k = 1) {
+    const u = ease.out(clamp(k));
+    const p = POSE.stand(t);
+    p.lean = -0.06 * u;
+    p.head = { x: -0.12 * u, y: 0, z: 0 };
+    p.armR = { raise: 0.3 + 0.9 * u, fwd: 0.4 + 1.0 * u, bend: 0.4 + 1.9 * u, twist: 0.3 };
+    p.armL = { raise: 0.2 + 1.3 * u, fwd: 0.6 * u, bend: 0.15 };
+    return p;
+  },
+
   /** Climbing out of a low car: crouched → standing. k 0..1. */
   stepOut(k, t = 0) {
     const u = ease.inOut(clamp(k));

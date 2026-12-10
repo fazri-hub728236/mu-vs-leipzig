@@ -24,6 +24,10 @@ export const EXPR = {
   nangis: { browY: 0.35, browAng: 1, lid: 0.55, lower: 0.35, smile: -1, open: 0.4, mouthW: 1.0, teeth: 0.2 },
   gugup: { browY: 0.5, browAng: 0.95, lid: 0.0, lower: 0.05, wide: 1.18, pupil: 0.62, smile: -0.55, open: 0.0, mouthW: 0.7, shift: 0.15 },
   mendengus: { browY: -0.55, browAng: -1, lid: 0.38, lower: 0.3, wide: 0.95, pupil: 0.8, smile: -0.6, open: 0, mouthW: 1.1 },
+  licik: { browY: -0.1, browAng: -0.75, browTilt: 0.7, lid: 0.5, lower: 0.3, pupil: 0.85, smile: 0.7, open: 0, mouthW: 0.95, shift: 0.55, teeth: 0 },
+  bersalah: { browY: 0.65, browAng: 1, browTilt: 0.2, lid: 0.08, lower: 0.25, wide: 1.12, pupil: 0.75, smile: -0.35, open: 0.12, mouthW: 0.62, shift: -0.25, teeth: 0.6 },
+  tiup: { browY: -0.15, browAng: -0.5, lid: 0.2, lower: 0.2, smile: 0, open: 0.3, mouthW: 0.4, teeth: 0 },
+  melongo: { browY: 0.9, browAng: 0.35, lid: 0, lower: 0, wide: 1.3, pupil: 0.55, smile: -0.15, open: 1, mouthW: 0.9, teeth: 0.6, tongue: 0.5 },
 };
 
 /** Resolve an expression: a name, an object, or { from, to, k } blend. */
