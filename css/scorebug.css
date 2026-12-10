@@ -70,3 +70,71 @@
   white-space: pre;
   z-index: 21;
 }
+
+/* end-of-match TV panel: "HASIL TERAKHIR" with result rows */
+.results {
+  position: absolute;
+  left: 50%;
+  top: 420px;
+  width: 860px;
+  transform: translate(-50%, 0);
+  opacity: 0;
+  z-index: 22;
+  font-family: "Bebas Neue", Oswald, sans-serif;
+  color: #ffffff;
+  filter: drop-shadow(0 16px 40px rgba(0, 0, 0, 0.6));
+}
+.results .rhead {
+  display: inline-block;
+  padding: 10px 34px 2px;
+  background: #e11d2e;
+  font-size: 92px;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  border-radius: 14px 14px 0 0;
+}
+.results .rows {
+  background: rgba(10, 10, 11, 0.92);
+  border-top: 6px solid #e11d2e;
+  border-radius: 0 16px 16px 16px;
+  padding: 18px 0;
+}
+.results .row {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  padding: 10px 40px;
+  font-size: 118px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+.results .row + .row {
+  border-top: 2px solid #2a2a2e;
+}
+.results .team {
+  width: 200px;
+}
+.results .team.away {
+  text-align: right;
+}
+.results .score {
+  flex: 1;
+  text-align: center;
+  color: #e11d2e;
+}
+.results .tag {
+  font-family: Inter, Arial, sans-serif;
+  font-weight: 800;
+  font-size: 30px;
+  color: #a1a1aa;
+  letter-spacing: 0.08em;
+}
+
+/* closing fade to black */
+.fadeblack {
+  position: absolute;
+  inset: 0;
+  background: #000000;
+  opacity: 0;
+  z-index: 40;
+}

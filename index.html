@@ -96,27 +96,15 @@
       <div id="s10" class="clip scene" data-start="84.66" data-duration="10.95" data-track-index="1" data-track-kind="graphics"></div>
       <div id="s11" class="clip scene" data-start="95.61" data-duration="7.7" data-track-index="1" data-track-kind="graphics"></div>
       <div id="s12" class="clip scene" data-start="103.31" data-duration="8.49" data-track-index="1" data-track-kind="graphics"></div>
-      <div id="s13" class="clip scene" data-start="111.8" data-duration="9.59" data-track-index="1" data-track-kind="graphics">
-        <div class="card"><div class="num">ADEGAN 13</div><div class="line">Tendangan bebas terakhir Leipzig...</div></div>
-      </div>
-      <div id="s14" class="clip scene" data-start="121.39" data-duration="13.37" data-track-index="1" data-track-kind="graphics">
-        <div class="card"><div class="num">ADEGAN 14</div><div class="line">Peluit panjang!</div></div>
-      </div>
-      <div id="s15" class="clip scene" data-start="134.76" data-duration="17.24" data-track-index="1" data-track-kind="graphics">
-        <div class="card"><div class="num">ADEGAN 15</div><div class="line">Tapi wajar.</div></div>
-      </div>
+      <div id="s13" class="clip scene" data-start="111.8" data-duration="9.59" data-track-index="1" data-track-kind="graphics"></div>
+      <div id="s14" class="clip scene" data-start="121.39" data-duration="13.37" data-track-index="1" data-track-kind="graphics"></div>
+      <div id="s15" class="clip scene" data-start="134.76" data-duration="17.24" data-track-index="1" data-track-kind="graphics"></div>
 
       <!-- narration (source file, read only) -->
       <audio id="narasi" src="audio/narasi.wav" data-start="0" data-duration="152.0" data-track-index="2" data-volume="1"></audio>
     </div>
     <script>
       const tl = gsap.timeline({ paused: true });
-      tl.fromTo("#s13 .card", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 111.85);
-      tl.fromTo("#s13 .card", { scale: 1 }, { scale: 1.04, duration: 9.09, ease: "none" }, 112.25);
-      tl.fromTo("#s14 .card", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 121.44);
-      tl.fromTo("#s14 .card", { scale: 1 }, { scale: 1.04, duration: 12.87, ease: "none" }, 121.84);
-      tl.fromTo("#s15 .card", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 134.81);
-      tl.fromTo("#s15 .card", { scale: 1 }, { scale: 1.04, duration: 16.74, ease: "none" }, 135.21);
       tl.to({}, { duration: 152.0 }, 0);
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = tl;

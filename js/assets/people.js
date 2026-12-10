@@ -275,6 +275,18 @@ export function makePlayer(opts = {}) {
   return makePerson({ ...opts, kit: KIT.mu });
 }
 
+/** MU goalkeeper: green jersey, black shorts, big orange gloves. */
+export function makeKeeperMU(opts = {}) {
+  const p = makePerson({ hairStyle: "cepak", ...opts, kit: { shirt: 0x2e9a52, trim: 0x101012, shorts: 0x141416, socks: 0x2e9a52, boots: 0x141416 } });
+  const gloveM = MAT.clay(0xff8a1e, { rough: 0.5 });
+  for (const arm of [p.rig.armL, p.rig.armR]) {
+    const g = blob(gloveM, 0.07, 0.085, 0.05);
+    g.position.set(0, -0.04, 0);
+    arm.hand.add(g);
+  }
+  return p;
+}
+
 /** Tow-truck officer: hi-vis yellow shirt, navy trousers, a round navy cap. */
 export function makeTowman(opts = {}) {
   const p = makePerson({ hairStyle: "cepak", ...opts, kit: { shirt: 0xf2c21a, trim: 0x2a3550, shorts: 0x2a3550, socks: 0x2a3550, boots: 0x1a1a1e }, trousers: 0x2a3550 });

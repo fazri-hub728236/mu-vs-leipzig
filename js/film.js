@@ -19,9 +19,12 @@ import s09 from "./scenes/s09.js";
 import s10 from "./scenes/s10.js";
 import s11 from "./scenes/s11.js";
 import s12 from "./scenes/s12.js";
+import s13 from "./scenes/s13.js";
+import s14 from "./scenes/s14.js";
+import s15 from "./scenes/s15.js";
 import { createScorebug } from "./scorebug.js";
 
-const MODULES = { 1: s01, 2: s02, 3: s03, 4: s04, 5: s05, 6: s06, 7: s07, 8: s08, 9: s09, 10: s10, 11: s11, 12: s12 };
+const MODULES = { 1: s01, 2: s02, 3: s03, 4: s04, 5: s05, 6: s06, 7: s07, 8: s08, 9: s09, 10: s10, 11: s11, 12: s12, 13: s13, 14: s14, 15: s15 };
 
 const lerp3 = (a, b, k) => [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)];
 
@@ -68,6 +71,15 @@ export async function startFilm({ canvas, hud }) {
   const big = document.createElement("div");
   big.className = "bigclock";
   hud.appendChild(big);
+  // results panel ("HASIL TERAKHIR", rows pop in one by one) and the closing fade to black
+  const results = document.createElement("div");
+  results.className = "results";
+  results.innerHTML = `<div class="rhead">HASIL TERAKHIR</div><div class="rows"></div>`;
+  hud.appendChild(results);
+  const rowsEl = results.querySelector(".rows");
+  const fade = document.createElement("div");
+  fade.className = "fadeblack";
+  hud.appendChild(fade);
   const ctx = { THREE, A, stage, worlds, stadium, hud, cameraAt, ui: {} };
   const scenes = SCENES.scenes.map((s) => {
     const mod = MODULES[s.id];
@@ -102,7 +114,7 @@ export async function startFilm({ canvas, hud }) {
     stage.setWorld(inst.world ?? worlds.stadium);
     // per-scene atmosphere defaults; a scene may override inside render()
     stage.world.scene.fog.density = inst.fog ?? (inst.world === worlds.tunnel ? 0.012 : 0.0042);
-    ctx.ui = { bug: { show: 0 }, big: null };
+    ctx.ui = { bug: { show: 0 }, big: null, results: null, fade: 0 };
     inst.render(t - sc.start, t);
     stage.render(t);
     bug.update(t, ctx.ui.bug);
@@ -114,6 +126,15 @@ export async function startFilm({ canvas, hud }) {
       big.style.fontSize = `${b.size ?? 168}px`;
       big.style.transform = `translate(-50%, ${((1 - clamp(b.k)) * 30).toFixed(1)}px)`;
     }
+    // results: { k, rows: [{ html, k }] }
+    const r = ctx.ui.results;
+    results.style.opacity = r ? String(clamp(r.k)) : "0";
+    if (r) {
+      results.style.transform = `translate(-50%, ${((1 - clamp(r.k)) * 30).toFixed(1)}px)`;
+      const html = r.rows.map((x) => `<div class="row" style="opacity:${clamp(x.k).toFixed(3)};transform:translateX(${((1 - clamp(x.k)) * -40).toFixed(1)}px)">${x.html}</div>`).join("");
+      if (rowsEl.innerHTML !== html) rowsEl.innerHTML = html;
+    }
+    fade.style.opacity = String(clamp(ctx.ui.fade ?? 0));
   }
 
   Math.random = realRandom;
