@@ -49,6 +49,62 @@ export function makeLightBulb() {
   };
 }
 
+/** A parking ticket: a slip of paper with "TILANG" in red. Faces +z, 0.21 × 0.3 m. */
+export function makeTicket() {
+  const tex = canvasTex(256, 360, (ctx, w, h) => {
+    ctx.fillStyle = "#f7f3e6";
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "#e11d2e";
+    ctx.fillRect(0, 0, w, 96);
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "84px 'Bebas Neue', Oswald, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("TILANG", w / 2, 54);
+    ctx.fillStyle = "#3a3a40";
+    for (let i = 0; i < 7; i++) ctx.fillRect(28, 130 + i * 30, i % 3 === 2 ? 120 : 200, 9);
+  });
+  const root = new THREE.Group();
+  const paper = mesh(new THREE.PlaneGeometry(0.21, 0.3), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.85, side: THREE.DoubleSide }), { cast: false });
+  root.add(paper);
+  return { root };
+}
+
+/** Little cartoon stars circling above a dizzy head. update(t, k 0..1). */
+export function makeDizzyStars(n = 4) {
+  const root = new THREE.Group();
+  const shape = new THREE.Shape();
+  for (let i = 0; i < 10; i++) {
+    const a = (i / 10) * TAU + Math.PI / 2;
+    const r = i % 2 ? 0.045 : 0.1;
+    i ? shape.lineTo(Math.cos(a) * r, Math.sin(a) * r) : shape.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+  }
+  const g = new THREE.ExtrudeGeometry(shape, { depth: 0.03, bevelEnabled: true, bevelSize: 0.018, bevelThickness: 0.018, bevelSegments: 3 });
+  g.center();
+  const m = new THREE.MeshStandardMaterial({ color: 0xffd23a, emissive: 0xffb300, emissiveIntensity: 1.2, roughness: 0.4 });
+  const stars = [];
+  for (let i = 0; i < n; i++) {
+    const s = new THREE.Mesh(g, m);
+    s.userData.fx = true;
+    root.add(s);
+    stars.push(s);
+  }
+  return {
+    root,
+    update(t, k) {
+      root.visible = k > 0.01;
+      if (!root.visible) return;
+      const sc = ease.out(clamp(k / 0.3)) * (1 - clamp((k - 0.85) / 0.15));
+      stars.forEach((s, i) => {
+        const a = TAU * (0.9 * t + i / n);
+        s.position.set(Math.cos(a) * 0.32, 0.04 * Math.sin(a * 2), Math.sin(a) * 0.32);
+        s.rotation.set(0, -a, TAU * 1.5 * t);
+        s.scale.setScalar(Math.max(0.001, sc));
+      });
+    },
+  };
+}
+
 /** A judge's score paddle: white rounded board with a big number on a short handle. Faces +z. */
 export function makeScorePaddle(text = "10") {
   const root = new THREE.Group();

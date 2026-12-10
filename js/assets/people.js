@@ -275,6 +275,24 @@ export function makePlayer(opts = {}) {
   return makePerson({ ...opts, kit: KIT.mu });
 }
 
+/** Tow-truck officer: hi-vis yellow shirt, navy trousers, a round navy cap. */
+export function makeTowman(opts = {}) {
+  const p = makePerson({ hairStyle: "cepak", ...opts, kit: { shirt: 0xf2c21a, trim: 0x2a3550, shorts: 0x2a3550, socks: 0x2a3550, boots: 0x1a1a1e }, trousers: 0x2a3550 });
+  const capM = MAT.cloth(0x22304e);
+  const crown = blob(capM, 0.2, 0.11, 0.2);
+  crown.position.set(0, 0.25, -0.01);
+  const peak = mesh(geo.rbox(0.26, 0.025, 0.14, 0.012), capM);
+  peak.position.set(0, 0.17, 0.2);
+  p.rig.head.add(crown, peak);
+  // reflective stripes round the chest
+  const stripe = mesh(geo.torus(0.2, 0.018), MAT.glow(0xdfe3e8, 0.6));
+  stripe.rotation.x = Math.PI / 2;
+  stripe.scale.z = 0.8;
+  stripe.position.y = 0.38;
+  p.rig.torso.add(stripe);
+  return p;
+}
+
 /** A home fan: red shirt, jeans, a red-and-white scarf. */
 export function makeFan(opts = {}) {
   const p = makePerson({ hairStyle: "rapi", ...opts, kit: { shirt: 0xc8102e, trim: 0xf6f3ee, shorts: 0x2c3e5e, socks: 0x2c3e5e, boots: 0xe8e6e0 }, trousers: 0x2c3e5e });

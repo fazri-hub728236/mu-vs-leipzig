@@ -16,9 +16,12 @@ import s06 from "./scenes/s06.js";
 import s07 from "./scenes/s07.js";
 import s08 from "./scenes/s08.js";
 import s09 from "./scenes/s09.js";
+import s10 from "./scenes/s10.js";
+import s11 from "./scenes/s11.js";
+import s12 from "./scenes/s12.js";
 import { createScorebug } from "./scorebug.js";
 
-const MODULES = { 1: s01, 2: s02, 3: s03, 4: s04, 5: s05, 6: s06, 7: s07, 8: s08, 9: s09 };
+const MODULES = { 1: s01, 2: s02, 3: s03, 4: s04, 5: s05, 6: s06, 7: s07, 8: s08, 9: s09, 10: s10, 11: s11, 12: s12 };
 
 const lerp3 = (a, b, k) => [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)];
 
