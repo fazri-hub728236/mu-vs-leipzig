@@ -67,5 +67,6 @@
   letter-spacing: 0.02em;
   box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
   opacity: 0;
+  white-space: pre;
   z-index: 21;
 }
