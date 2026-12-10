@@ -47,15 +47,14 @@ export function cameraAt(shot, tl) {
 export async function startFilm({ canvas, hud }) {
   const realRandom = Math.random;
   Math.random = rng(42); // three's uuids only; keeps every page load identical
-  const Q = new URLSearchParams(location.search); // debug switches (probe only)
   // canvas textures (the chickens' photo) draw text at build time: load the brand font first
   await document.fonts.load("96px 'Bebas Neue'");
-  const stage = createStage(canvas, { exposure: 1.05, ao: !Q.has("noao") });
+  const stage = createStage(canvas, { exposure: 1.05 });
   const worlds = {
     stadium: stage.main,
     tunnel: stage.makeWorld({ sky: false, background: 0x0b0c10, fog: 0.012, fogColor: 0x14161c, key: 1.5, fill: 0.5, rim: 0.6, hemi: 0.45, env: 0.35 }),
   };
-  const stadium = A.makeStadium({ crowd: !Q.has("nocrowd") });
+  const stadium = A.makeStadium();
   worlds.stadium.scene.add(stadium.root);
 
   // TV graphics over the film: the score bug and a big clock card ("33'"); scenes fill ctx.ui
@@ -65,7 +64,7 @@ export async function startFilm({ canvas, hud }) {
   hud.appendChild(big);
   const ctx = { THREE, A, stage, worlds, stadium, hud, cameraAt, ui: {} };
   const scenes = SCENES.scenes.map((s) => {
-    const mod = Q.has("only") && +Q.get("only") !== s.id ? null : MODULES[s.id];
+    const mod = MODULES[s.id];
     const inst = mod ? mod.build(ctx, s) : null;
     if (inst?.group) {
       (inst.world ?? worlds.stadium).scene.add(inst.group);
@@ -101,7 +100,7 @@ export async function startFilm({ canvas, hud }) {
     inst.render(t - sc.start, t);
     stage.render(t);
     bug.update(t, ctx.ui.bug);
-    // big card: { text, k 0..1 } — slides up 30 px and fades in, scales a touch on the way out
+    // big card: { text, k 0..1 } — slides up 30 px and fades in
     const b = ctx.ui.big;
     big.style.opacity = b ? String(clamp(b.k)) : "0";
     if (b) {
@@ -114,14 +113,12 @@ export async function startFilm({ canvas, hud }) {
   await document.fonts.ready;
   // compile both worlds with every scene's actors visible, so no shader compiles mid-render
   for (const s of scenes) if (s.inst?.group) s.inst.group.visible = true;
-  console.info("film: built, compiling");
   await warmUp(stage, [worlds.stadium, worlds.tunnel], {
     beforeFrame: () => {
       for (const s of scenes) if (s.inst?.group) s.inst.group.visible = false;
       stadium.crowd?.update(0, { hidden: true });
     },
   });
-  console.info("film: warm");
   renderAt(0);
   const gl = stage.renderer.getContext();
   gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));

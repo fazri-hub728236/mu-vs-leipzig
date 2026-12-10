@@ -152,7 +152,6 @@
       let renderAt = () => {};
       window.__hf.buildReady["film"] = startFilm({ canvas: document.getElementById("stage"), hud: document.getElementById("hud") }).then((f) => {
         renderAt = f.renderAt;
-        window.__film = f;
       });
       window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
     </script>

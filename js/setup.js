@@ -334,7 +334,6 @@ export async function warmUp(stage, worlds = [stage.main], { beforeFrame } = {})
       const before = renderer.info.programs?.length ?? 0;
       const kids = o.children.map((c) => [c, c.visible]);
       kids.forEach(([c]) => (c.visible = false)); // compile this object's own material only
-      if (window.__warmLog) console.info(`warm ${queue.indexOf(o)}/${queue.length} ${o.type} ${o.material?.type} ${o.name}`);
       renderer.compile(o, camera, w.scene);
       kids.forEach(([c, v]) => (c.visible = v));
       // upload this material's textures now, one by one, instead of all inside the first frame
